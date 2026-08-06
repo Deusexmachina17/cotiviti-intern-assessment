@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.streamlit/
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg

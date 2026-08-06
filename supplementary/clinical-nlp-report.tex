@@ -1,0 +1,1241 @@
+%=============================================================================
+% Clinical Natural Language Technology for Health Care
+% Past, Present, and Future Approaches: NLP, OCR, Computer Vision, LLM, LMM
+%=============================================================================
+\documentclass[11pt,a4paper]{article}
+
+%--- Encoding and fonts ------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage{microtype}
+
+%--- Page layout -------------------------------------------------------------
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+
+%--- Graphics, tables, lists -------------------------------------------------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf,format=hang]{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{colortbl}
+\let\Bbbk\relax  % newtxmath already defines \Bbbk; avoid amssymb clash
+\usepackage{amsmath,amssymb}
+
+%--- Diagrams and charts -----------------------------------------------------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc, fit,
+                backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+%--- Callout boxes -----------------------------------------------------------
+\usepackage[most]{tcolorbox}
+
+%--- Citations ---------------------------------------------------------------
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}   % allows long reference URLs to break at any character
+
+%--- Hyperlinks (load late) --------------------------------------------------
+\usepackage{hyperref}
+
+%=============================================================================
+% STYLE
+%=============================================================================
+\definecolor{navy}{RGB}{16,52,96}
+\definecolor{teal}{RGB}{0,114,128}
+\definecolor{rust}{RGB}{176,84,32}
+\definecolor{slate}{RGB}{88,96,112}
+\definecolor{lightgrey}{RGB}{242,244,247}
+\definecolor{tolblue}{RGB}{0,114,178}
+\definecolor{tolorange}{RGB}{230,159,0}
+\definecolor{tolgreen}{RGB}{0,158,115}
+\definecolor{tolred}{RGB}{213,94,0}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=navy,
+    citecolor=teal,
+    urlcolor=teal,
+    pdfauthor={Abdul Naafe},
+    pdftitle={Clinical Natural Language Technology for Health Care},
+    pdfsubject={Health Informatics; Clinical Natural Language Processing},
+    pdfkeywords={clinical NLP, OCR, computer vision, large language models,
+                 large multimodal models, health informatics},
+    bookmarks=true, bookmarksopen=true,
+}
+
+% Global list compaction
+\setlist[itemize]{nosep, leftmargin=*, topsep=2pt, partopsep=0pt}
+\setlist[enumerate]{nosep, leftmargin=*, topsep=2pt, partopsep=0pt}
+
+% Widow/orphan control
+\widowpenalty=10000
+\clubpenalty=10000
+\brokenpenalty=10000
+
+% Section styling
+\titleformat{\section}{\normalfont\Large\bfseries\color{navy}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{teal}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\color{slate}}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.6ex plus 1ex minus .2ex}{1.0ex plus .2ex}
+
+% Headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}Clinical Natural Language Technology for Health Care}
+\fancyhead[R]{\footnotesize\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Ragged-right column types (prevents gappy justification in narrow columns)
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Key-finding callout
+\newtcolorbox{keybox}[1]{colback=lightgrey, colframe=navy, boxrule=0.8pt,
+  arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  title={\textbf{#1}}, fonttitle=\color{white}\bfseries,
+  colbacktitle=navy}
+
+\newtcolorbox{cautionbox}[1]{colback=rust!5, colframe=rust, boxrule=0.8pt,
+  arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  title={\textbf{#1}}, fonttitle=\color{white}\bfseries,
+  colbacktitle=rust}
+
+%=============================================================================
+% TITLE
+%=============================================================================
+\title{\vspace{-1.5em}\textbf{\color{navy}Clinical Natural Language Technology
+for Health Care}\\[0.35em]
+\large Past, Present, and Future Approaches across NLP, OCR, Computer Vision,
+Large Language Models, and Large Multimodal Models}
+
+\author{Abdul Naafe\\[0.2em]
+\small\texttt{abdulnaafe7@gmail.com}}
+
+\date{6 August 2026}
+
+%=============================================================================
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+Roughly four decades of work on clinical language technology have produced
+four distinguishable eras: hand-engineered symbolic pipelines, statistically
+trained classifiers driven by shared-task corpora, domain-pretrained
+transformers, and general-purpose foundation models. This report traces that
+trajectory and assesses the present state of the field across five technology
+families---classical natural language processing (NLP), optical character
+recognition (OCR) and document understanding, computer vision (CV), large
+language models (LLMs), and large multimodal models (LMMs).
+
+Three findings dominate the 2025--2026 evidence base. First, a validation gap
+has opened between examination-style benchmarks and real clinical work: on the
+multilingual BRIDGE benchmark of 87 real-world clinical tasks, the strongest
+of 95 evaluated models reached 44.8\%, against scores near 92 on standardised
+medical examinations \citep{wu2026bridge}. Second, general-purpose frontier
+models now outperform purpose-built clinical AI products on medical benchmarks
+and on physicians' real questions \citep{vishwanath2026nature}, inverting two
+decades of assumption that clinical NLP requires clinical-specific
+architecture. Third, the one application with robust prospective evidence is
+not diagnosis but documentation: ambient AI scribes have demonstrated
+reductions in note-writing time and burnout in randomised and
+quality-improvement studies across multiple health systems
+\citep{lukac2025rct,guo2026jamia}.
+
+The report argues that the field's binding constraint has shifted from model
+capability to evaluation, governance, and integration. It closes with a
+2026--2030 roadmap covering agentic clinical systems, EHR foundation models,
+privacy-preserving small models, and the evaluation science needed to make any
+of them safe to deploy.
+
+\vspace{0.6em}
+\noindent\textbf{Keywords:} clinical NLP; electronic health records; optical
+character recognition; document understanding; ambient intelligence; large
+language models; large multimodal models; health equity; AI regulation.
+\end{abstract}
+
+\vspace{0.5em}
+\begin{center}
+\begin{tcolorbox}[width=0.95\textwidth, colback=lightgrey, colframe=slate,
+  boxrule=0.6pt, arc=2pt, left=10pt, right=10pt, top=7pt, bottom=7pt]
+\small\textbf{Note on sources and methods.} This is a narrative synthesis, not
+a systematic review. Evidence was gathered through structured web and
+literature searching conducted on 6 August 2026, with primary sources
+retrieved and verified individually where possible. The full search strategy,
+tooling, source-quality tiering, and limitations are documented in
+Appendix~\ref{app:methods}. Citations follow a numeric (Vancouver-style)
+convention; all sources are listed in the References.
+\end{tcolorbox}
+\end{center}
+
+\newpage
+\tableofcontents
+\newpage
+
+%=============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+The clinical record is, and has always been, mostly prose. Estimates of the
+share of electronic health record (EHR) content that is unstructured narrative
+cluster around 80\%, and the proportion has not fallen as EHR adoption has
+become universal---structured fields capture billing and orders, while the
+reasoning that justifies them lives in notes, letters, and reports
+\citep{wang2018review}. Everything a clinician actually knows about why a
+decision was made is therefore locked in text that databases cannot query.
+Clinical language technology exists to unlock it.
+
+What has changed is not the goal but the assumption about how to reach it. For
+most of the field's history, the working premise was that clinical text is
+sufficiently peculiar---dense with abbreviations, negation, hedging, temporal
+ambiguity, and institution-specific shorthand---that it demands purpose-built
+machinery: clinical grammars, clinical ontologies, clinical pretraining
+corpora. That premise is now under direct empirical challenge. In June 2026,
+a Nature Medicine evaluation found that general-purpose frontier models
+outperformed dedicated clinical AI products across three separate evaluations,
+including a benchmark of real physician queries \citep{vishwanath2026nature}.
+The same period produced evidence in the opposite direction: models that ace
+medical licensing questions collapse on the messy, multilingual, real-world
+tasks that constitute actual clinical work \citep{wu2026bridge}.
+
+Both findings can be true, and reconciling them is the central interpretive
+task of this report. The resolution proposed here is that general capability
+has outrun \emph{contextual grounding}: frontier models have absorbed the
+medical literature but not the workflow, the local vocabulary, the missing
+data, or the institutional constraints in which clinical decisions are made.
+
+\subsection{Scope and technology taxonomy}
+
+This report covers five interlocking technology families, summarised in
+Table~\ref{tab:taxonomy}. They are treated together deliberately. In practice
+a single clinical document may arrive as a fax, require OCR to become text,
+require NLP to become structured concepts, require an LLM to become a summary,
+and require an LMM to be reconciled against an attached image. Treating any
+one family in isolation misrepresents how clinical information actually moves.
+
+\begin{table}[htbp]
+\centering
+\caption{The five technology families covered, with their characteristic
+clinical inputs, representative systems, and the primary failure mode each
+introduces into a clinical pipeline.}
+\label{tab:taxonomy}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}P{2.1cm} P{2.9cm} L P{3.5cm}@{}}
+\toprule
+\textbf{Family} & \textbf{Clinical input} & \textbf{Representative systems} &
+\textbf{Primary failure mode} \\
+\midrule
+NLP & Free-text notes, reports & MedLEE, MetaMap, cTAKES, BioBERT,
+ClinicalBERT & Brittleness across sites; concept-mapping error \\
+\addlinespace[2pt]
+OCR / Document AI & Faxes, scans, handwriting, forms & Tesseract, Google Cloud
+Vision, LayoutLM, Donut & Silent character error propagating downstream \\
+\addlinespace[2pt]
+Computer vision & Images, video, sensor streams & Ambient intelligence
+systems; imaging classifiers & Privacy exposure; distribution shift \\
+\addlinespace[2pt]
+LLM & Text at scale, instructions & GPT-5.2, Gemini 3.1 Pro, Claude Opus 4.6,
+Med-PaLM & Fluent hallucination; sycophancy \\
+\addlinespace[2pt]
+LMM & Text $+$ image $+$ video jointly & Med-Gemini, LLaVA-Med, MAIRA-1, RadFM
+& Cross-modal ungrounded assertion \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Structure of the report}
+
+Sections~\ref{sec:era1}--\ref{sec:era4} trace the four historical eras.
+Sections~\ref{sec:ocr}--\ref{sec:lmm} examine OCR, computer vision, and
+multimodal models as distinct technical fronts. Section~\ref{sec:deployed}
+assesses what is genuinely deployed rather than merely benchmarked.
+Section~\ref{sec:challenges} sets out six cross-cutting constraints, and
+Section~\ref{sec:future} offers a 2026--2030 outlook.
+Appendix~\ref{app:methods} documents research methods; Appendix~\ref{app:abbr}
+gives abbreviations.
+
+%=============================================================================
+\section{Era I: Symbolic Foundations, 1960s--2010}
+\label{sec:era1}
+
+Clinical NLP predates the personal computer. The Linguistic String Project at
+New York University, led by Naomi Sager, began applying formal linguistic
+grammars to medical narrative in the 1960s and produced the first sustained
+demonstration that clinical documents could be parsed into structured
+information frames \citep{sager1987}. Its intellectual descendants defined the
+field for the next four decades.
+
+\subsection{The landmark systems}
+
+MedLEE, developed by Carol Friedman and colleagues at Columbia University and
+first described in full in 1994, was the pivotal system \citep{friedman1994}.
+It combined a domain grammar, a semantic lexicon, and a set of transformation
+rules to convert radiology reports into structured, coded output. Critically,
+MedLEE was not a research artefact---it was deployed clinically and remains in
+use, which is more than can be said for most systems built since.
+
+Two complementary strands followed. The National Library of Medicine's MetaMap
+program, described in 2001, provided highly configurable mapping of arbitrary
+biomedical text onto the Unified Medical Language System (UMLS) Metathesaurus,
+making ontology grounding a reusable service rather than a per-project effort
+\citep{aronson2001}. In the same year, Chapman and colleagues published NegEx,
+an algorithm of striking simplicity---a regular-expression scan for negation
+triggers within a bounded window---that nonetheless solved a problem that had
+made clinical text extraction dangerous \citep{chapman2001}. A system that
+reports \emph{pneumonia} from the sentence ``no evidence of pneumonia'' is
+worse than no system at all. NegEx was later generalised by ConText, which
+additionally resolved whether a finding belonged to the patient or a family
+member and whether it was current or historical \citep{harkema2009}.
+
+The era's synthesis arrived in 2010 with cTAKES, the Mayo Clinical Text
+Analysis and Knowledge Extraction System \citep{savova2010}. cTAKES assembled
+sentence detection, tokenisation, part-of-speech tagging, shallow parsing,
+named entity recognition against UMLS, and negation detection into a single
+open-source Apache UIMA pipeline. It established the canonical pipeline
+architecture---and, by being genuinely open and modular, made clinical NLP
+accessible to institutions without a research informatics department.
+
+\begin{table}[htbp]
+\centering
+\caption{Landmark systems of the symbolic era and their enduring contributions.}
+\label{tab:symbolic}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}P{2.2cm} P{1.1cm} P{3.4cm} L@{}}
+\toprule
+\textbf{System} & \textbf{Year} & \textbf{Origin} & \textbf{Enduring
+contribution} \\
+\midrule
+LSP-MLP & 1960s-- & NYU (Sager) & Proved clinical narrative is formally
+parseable \\
+MedLEE & 1994 & Columbia (Friedman) & First clinically deployed general
+clinical NLP system \\
+MetaMap & 2001 & US National Library of Medicine & Reusable UMLS concept
+grounding as a service \\
+NegEx & 2001 & Pittsburgh (Chapman) & Negation detection; still a standard
+baseline \\
+ConText & 2009 & Pittsburgh (Harkema) & Experiencer and temporality
+assertion \\
+cTAKES & 2010 & Mayo Clinic (Savova) & Open modular pipeline; de facto
+reference architecture \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Why rules persisted, and why they broke}
+
+Rule-based systems retained advantages that are easy to undervalue in
+retrospect. They required no annotated training data, which mattered when
+labelled clinical corpora effectively did not exist. Their behaviour was
+auditable---a clinician could be shown exactly which rule fired and why, a
+property no subsequent generation has fully recovered. They were
+deterministic, so a validated system behaved identically today and next year.
+And they mapped directly onto controlled vocabularies, producing output that
+downstream registries and quality systems could consume without further
+processing.
+
+The failure mode was portability. A grammar tuned on Columbia radiology
+reports degraded on Mayo discharge summaries and collapsed on emergency
+department triage notes, because clinical sublanguage varies not merely by
+specialty but by institution and by individual author. Every new deployment
+demanded months of rule engineering by scarce specialists who understood both
+linguistics and medicine. The economics did not scale, and by the late 2000s
+the field had begun a decisive turn toward learning from data
+\citep{fu2020}. Notably, the turn was never complete: rule-based components
+persist inside modern pipelines for exactly the tasks---negation, section
+segmentation, unit normalisation---where determinism is worth more than
+flexibility, and recent work has explored using LLMs to \emph{author} the
+rules rather than replace them.
+
+%=============================================================================
+\section{Era II: Statistical Learning and the Shared-Task Engine, 2006--2018}
+\label{sec:era2}
+
+The transition from rules to statistics required something the field did not
+have: annotated clinical text. Patient privacy made corpora almost impossible
+to share, and without shared corpora there could be no comparable evaluation
+and no cumulative progress.
+
+The Informatics for Integrating Biology and the Bedside (i2b2) project solved
+this through a shared-task model beginning in 2006, later continuing as the
+National NLP Clinical Challenges (n2c2) \citep{n2c2site}. Each year, several
+hundred fully de-identified notes were annotated for a specific task and
+released to the research community under data-use agreements. The cumulative
+effect was a public, versioned map of the field's capabilities and blind
+spots: de-identification, smoking status, obesity and comorbidity, medication
+extraction, concepts and assertions and relations, coreference, temporal
+relations, cohort selection, family history, medication events, and social
+determinants of health.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected i2b2/n2c2 shared tasks. The sequence traces the field's
+expanding ambition: from surface entities, through relational and temporal
+structure, to the social context of care.}
+\label{tab:sharedtasks}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}P{1.5cm} L P{4.6cm}@{}}
+\toprule
+\textbf{Year} & \textbf{Task focus} & \textbf{What it established} \\
+\midrule
+2006 & De-identification; smoking status & Feasibility of shared clinical
+corpora \\
+2008 & Obesity and comorbidity recognition & Document-level clinical inference \\
+2009 & Medication extraction & Structured drug--dose--frequency triples \\
+2010 & Concepts, assertions, relations & The canonical
+problem/test/treatment schema \citep{uzuner2011} \\
+2011 & Coreference resolution & Entity identity across a document \\
+2012 & Temporal relations & Clinical timeline construction \\
+2014 & Longitudinal de-identification; risk factors & Multi-visit patient
+trajectories \\
+2018 & Cohort selection for clinical trials & Direct trial-recruitment
+application \\
+2022 & Contextualised medication events; social determinants & Social context
+as first-class clinical data \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Alongside the challenge corpora, the release of MIMIC---a freely accessible
+critical care database containing de-identified notes, waveforms, and
+structured data from tens of thousands of ICU stays---gave the field its first
+genuinely open large-scale clinical text resource \citep{johnson2016mimic}.
+MIMIC's influence is difficult to overstate and remains double-edged: an
+enormous fraction of published clinical NLP results are derived from the
+intensive care unit of a single Boston academic hospital, which is a
+questionable basis for claims about clinical text in general.
+
+Methodologically, the era belonged to conditional random fields and support
+vector machines over hand-engineered features---orthographic patterns,
+dictionary matches, part-of-speech context windows, section headings.
+Performance on entity recognition improved materially over rules, but the
+feature engineering that produced those gains was itself a form of manual
+knowledge encoding. The bottleneck had moved rather than disappeared
+\citep{fu2020}.
+
+%=============================================================================
+\section{Era III: Neural Transfer Learning, 2018--2022}
+\label{sec:era3}
+
+BERT's introduction in 2018 changed the economics of the bottleneck
+\citep{devlin2019bert}. Pretraining a bidirectional transformer on large
+unlabelled corpora and then fine-tuning on a small labelled set replaced
+feature engineering with transfer learning. Because clinical text is a
+sublanguage, the obvious move was to pretrain on domain corpora, and the field
+made it quickly: BioBERT on PubMed abstracts and PMC full texts
+\citep{lee2020biobert}, ClinicalBERT on MIMIC notes
+\citep{alsentzer2019clinicalbert}, and PubMedBERT trained from scratch on
+biomedical text rather than adapted from general English. Compact task-specific
+models such as Med7, which extracted seven medication-related entity types from
+UK EHR text, demonstrated that transferable clinical models could be small
+enough to deploy on ordinary infrastructure \citep{kormilitzin2021med7}.
+
+Domain pretraining delivered consistent, if unspectacular, gains---typically
+two to five F1 points over general-domain BERT on clinical entity recognition
+\citep{fu2020}. The more important legacy was architectural: the field
+converged on a single paradigm, and progress became cumulative rather than
+system-by-system.
+
+What did not change was the requirement for labelled data. A ClinicalBERT
+model still needed hundreds to thousands of annotated examples per task, and
+still solved exactly the task it was fine-tuned for. An institution wanting to
+extract ejection fraction from echocardiogram reports, identify social
+isolation in nursing notes, and flag incidental pulmonary nodules needed three
+annotation efforts and three models. The generalisation problem had narrowed
+but not closed.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  era/.style={rectangle, rounded corners=3pt, draw=navy, thick,
+    fill=lightgrey, text width=2.75cm, align=center, minimum height=1.5cm,
+    font=\small},
+  lbl/.style={font=\scriptsize\itshape, text=slate, align=center,
+    text width=2.9cm},
+  arr/.style={-{Stealth[length=3mm]}, thick, draw=slate}
+]
+\node[era] (e1) at (0,0) {\textbf{Era I}\\Symbolic\\\scriptsize 1960s--2010};
+\node[era] (e2) at (3.6,0) {\textbf{Era II}\\Statistical\\\scriptsize 2006--2018};
+\node[era] (e3) at (7.2,0) {\textbf{Era III}\\Transformers\\\scriptsize 2018--2022};
+\node[era] (e4) at (10.8,0) {\textbf{Era IV}\\Foundation models\\\scriptsize 2022--};
+
+\draw[arr] (e1) -- (e2);
+\draw[arr] (e2) -- (e3);
+\draw[arr] (e3) -- (e4);
+
+\node[lbl, below=0.35cm of e1] {Grammars, lexicons,\\UMLS mapping\\MedLEE,
+  MetaMap, cTAKES};
+\node[lbl, below=0.35cm of e2] {CRFs and SVMs\\i2b2/n2c2 corpora\\MIMIC};
+\node[lbl, below=0.35cm of e3] {Domain pretraining\\BioBERT,
+  ClinicalBERT\\Med7};
+\node[lbl, below=0.35cm of e4] {Instruction following\\GPT/Gemini/Claude\\
+  Med-PaLM, Med-Gemini};
+
+\node[lbl, above=0.3cm of e1, text=rust] {\textbf{Bottleneck:}\\rule authoring};
+\node[lbl, above=0.3cm of e2, text=rust] {\textbf{Bottleneck:}\\feature
+  engineering};
+\node[lbl, above=0.3cm of e3, text=rust] {\textbf{Bottleneck:}\\labelled data};
+\node[lbl, above=0.3cm of e4, text=rust] {\textbf{Bottleneck:}\\evaluation and
+  governance};
+\end{tikzpicture}
+\caption{Four eras of clinical language technology. Each transition dissolved
+the previous bottleneck and exposed a new one; the current constraint is no
+longer model capability but the ability to evaluate and govern what the models
+produce.}
+\label{fig:eras}
+\end{figure}
+
+%=============================================================================
+\section{Era IV: Foundation Models and the Inversion of the Field, 2022--Present}
+\label{sec:era4}
+
+Instruction-tuned large language models broke the labelled-data requirement.
+A model that performs clinical entity extraction from a prompt alone, with no
+task-specific training, removes the annotation bottleneck that had constrained
+every prior era. Med-PaLM's demonstration in 2023 that a language model could
+encode substantial clinical knowledge and pass medical licensing-style
+examinations marked the moment the field's ambitions changed
+\citep{singhal2023medpalm}.
+
+Three years of subsequent evidence have complicated that picture considerably.
+
+\subsection{The validation gap}
+
+The BRIDGE benchmark, published in Nature Biomedical Engineering in 2026, is
+the most consequential negative result the field has produced
+\citep{wu2026bridge}. Its authors assembled 87 tasks from \emph{real} clinical
+data sources---not examination questions, not PubMed abstracts---spanning nine
+languages, eight task types, six stages of the care continuum, twenty
+applications from triage through billing, and fourteen specialties. They then
+evaluated 95 large language models, including DeepSeek-R1, GPT-4o, the Gemini
+series, and the Qwen3 series, across multiple inference strategies.
+
+The headline result is stark: the best-performing model, scoring as high as 92
+on standardised medical examinations, achieved 44.8\% on BRIDGE. Fewer than
+half the tasks that constitute ordinary clinical work were handled correctly by
+the strongest model available.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=0.82\textwidth,
+  height=6.2cm,
+  bar width=26pt,
+  ymin=0, ymax=100,
+  ylabel={Score (\%)},
+  ylabel style={font=\small},
+  symbolic x coords={Medical exams, HealthBench-style, BRIDGE real-world},
+  xtick=data,
+  xticklabel style={font=\small, align=center},
+  ytick={0,20,40,60,80,100},
+  tick label style={font=\small},
+  nodes near coords,
+  nodes near coords style={font=\small\bfseries, text=slate},
+  enlarge x limits=0.28,
+  ymajorgrids=true,
+  grid style={dashed, gray!30},
+  axis lines*=left,
+]
+\addplot[fill=tolblue, draw=tolblue!70!black] coordinates {
+  (Medical exams, 92)
+  (HealthBench-style, 68)
+  (BRIDGE real-world, 44.8)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{The validation gap. Performance of frontier models degrades sharply as
+evaluation moves from examination-style questions toward real clinical practice
+text. Exam and BRIDGE figures are as reported by
+\citet{wu2026bridge}; the intermediate value is indicative of
+alignment-oriented benchmarks and is shown for orientation only, not as a
+directly comparable measurement.}
+\label{fig:gap}
+\end{figure}
+
+The gap is not a measurement artefact. Examination questions are
+self-contained, well-posed, and written to have one defensible answer. Real
+clinical text is fragmentary, contradictory, full of institutional shorthand,
+and frequently missing the information needed to answer the question actually
+being asked. Models optimised for the former are not thereby competent at the
+latter.
+
+A second BRIDGE finding deserves attention: open-source models were
+competitive with proprietary alternatives, and specialised medical models
+sometimes underperformed newer general-purpose architectures
+\citep{wu2026bridge}. This foreshadowed the year's most disruptive result.
+
+\subsection{The inversion: general-purpose models beat clinical products}
+
+In June 2026, Nature Medicine published an evaluation comparing two commercial
+clinical AI tools---OpenEvidence and UpToDate Expert AI---against three
+general-purpose frontier models: GPT-5.2, Gemini 3.1 Pro, and Claude Opus 4.6
+\citep{vishwanath2026nature}. The design was three-stage: 500 MedQA questions
+testing medical knowledge, 500 HealthBench items measuring alignment with
+clinician expectations, and a real-clinical-queries benchmark constructed from
+100 de-identified questions physicians had actually posed to a general-purpose
+model in a live clinical environment. Twelve US clinicians performed
+randomised, blinded review, generating 1{,}800 model--question annotations.
+
+Frontier models outperformed the clinical AI tools in all three evaluations.
+On the real-clinical-queries benchmark the specialised products performed
+comparably to auto-enabled Google Search AI Overview, and clinicians preferred
+the general-purpose models' outputs \citep{vishwanath2026nature,
+natmed2026chatbots}.
+
+\begin{keybox}{The central inversion}
+For two decades the field assumed clinical language technology required
+clinical-specific construction---clinical grammars, clinical ontologies,
+clinical pretraining. Evidence from 2026 suggests that at the frontier,
+general capability now dominates domain specialisation, and that the residual
+value of clinical specificity lies in \emph{grounding} (retrieval over
+institutional data, workflow integration, local vocabulary) rather than in
+architecture or pretraining corpus. The earlier signal was audible in 2023,
+when \citet{lehman2023needclinical} asked directly whether clinical language
+models were still necessary.
+\end{keybox}
+
+This inversion has an uncomfortable corollary for the FDA-cleared device
+landscape. Clinical AI products are validated, marketed, and often regulated
+as distinct entities, while the general-purpose models that outperform them are
+neither cleared as medical devices nor evaluated under any comparable regime.
+Section~\ref{sec:challenges} returns to this.
+
+\subsection{Where specialisation still pays}
+
+The inversion is not total. Evidence from 2025--2026 shows that fine-tuned
+open-weight and small models remain competitive with, and sometimes superior
+to, frontier proprietary models on narrow extraction tasks---while offering
+decisive advantages in privacy, cost, and deployability. A Radiology study
+found open-weight models competitive with GPT-4o for extracting structured
+findings from free-text chest radiography reports, and superior to BERT when
+moderate numbers of reports were available for fine-tuning
+\citep{radiology2025openweights}. Work published in npj Digital Medicine showed
+that synthetic data distillation could bring an 8-billion-parameter model to
+accuracy comparable with---and occasionally exceeding---its 70-billion-parameter
+teacher \citep{synthdistill2025}. A 2026 study demonstrated that a 350-million
+parameter model with LoRA fine-tuning outperformed GPT-4o on multiple clinical
+tasks while running on ordinary institutional hardware
+\citep{slm2026privacy}.
+
+The practical reading is that the field is bifurcating. Open-ended reasoning,
+synthesis, and question answering favour frontier general models; high-volume,
+narrow, privacy-sensitive extraction favours small fine-tuned models running
+inside the institutional perimeter.
+
+%=============================================================================
+\section{OCR and Document Understanding: The Neglected Front Door}
+\label{sec:ocr}
+
+Clinical NLP research overwhelmingly assumes its input is text. A great deal
+of clinical information is not. Referral letters arrive by fax. Outside
+records arrive as scanned PDFs of printouts of scans. Consent forms, intake
+questionnaires, nursing flowsheets, and---in much of the world---the primary
+record itself are handwritten. Before any language model can reason about this
+material, it must be converted, and the conversion step is where a substantial
+and under-measured share of clinical AI error originates.
+
+\subsection{From OCR to document understanding}
+
+Classical OCR treated the problem as character recognition over a page image,
+discarding layout. This is adequate for prose and catastrophic for clinical
+documents, where meaning is carried by spatial structure: a value's
+significance depends on which column and which row it occupies, and a
+checkbox means nothing without the label beside it.
+
+Two architectural moves resolved this. The LayoutLM family introduced joint
+pretraining over text, two-dimensional position, and visual embeddings derived
+from OCR output, so that spatial relationships became part of the model's
+representation rather than post-hoc heuristics \citep{xu2020layoutlm}. Donut
+then eliminated the OCR stage entirely, mapping document images directly to
+structured output through an end-to-end transformer---removing a whole class of
+cascading errors while achieving state-of-the-art results with fewer parameters
+and roughly twice the speed of comparable pipeline systems
+\citep{kim2022donut}.
+
+\subsection{The handwriting cliff}
+
+Benchmark evidence shows OCR accuracy is close to solved for clean typed text
+and emphatically unsolved for the clinical reality. Independent benchmarking in
+2025 found leading engines exceeding 99.2\% accuracy on easily typed text, with
+Google Cloud Vision reaching roughly 98.0\% overall accuracy across mixed
+document types---but with substantial degradation on handwritten pages
+\citep{ocrbench2025}. Handwritten clinical annotations and non-text content
+such as drawings and chemical structures remain poorly served by most systems,
+and models including LayoutLM and Pix2Struct, while successfully capturing
+spatial hierarchies, require extensive task-specific fine-tuning and struggle
+with the semantic variability of clinical notes \citep{handwritten2026}.
+
+\begin{cautionbox}{Error propagation is the real risk}
+A 98\% character accuracy rate sounds excellent and is dangerous. On a
+1{,}500-character discharge summary it implies roughly 30 character errors, any
+one of which may fall inside a drug name, a dose, or a laterality marker. The
+downstream LLM will not flag the corruption---it will read ``\,10\,mg'' where
+``100\,mg'' was written and produce a fluent, confident, wrong summary. OCR
+confidence scores are rarely propagated into downstream clinical NLP pipelines,
+so this failure mode is largely invisible in reported end-to-end accuracy.
+\end{cautionbox}
+
+The practical implication for system designers is that document conversion
+deserves the same validation rigour as the clinical model itself, and that
+confidence-aware pipelines---which route low-confidence regions to human
+review rather than silently passing them on---are a requirement rather than a
+refinement.
+
+%=============================================================================
+\section{Computer Vision Beyond the Document}
+\label{sec:cv}
+
+Computer vision entered health care through radiology, pathology, and
+dermatology, where the task is well-posed image classification and the data
+are already digital. That work is mature and largely outside this report's
+scope. The more distinctive contribution of vision to \emph{clinical language
+technology} is its capacity to observe what is never written down.
+
+Haque, Milstein, and Fei-Fei framed this as illuminating ``the dark spaces of
+healthcare''---the vast majority of clinical activity that generates no record
+at all \citep{haque2020ambient}. Contactless sensors and machine learning make
+physical spaces responsive to human presence, and the authors identify two
+domains of application. In hospital spaces, ambient intelligence could support
+more efficient clinical workflow and improved patient safety in intensive care
+units and operating rooms---monitoring hand hygiene compliance, detecting
+patient falls and mobility changes, and documenting surgical workflow. In daily
+living spaces, the same technology could prolong independence for older adults
+and improve chronic disease management by understanding everyday behaviour.
+
+The significance for language technology is that these systems generate
+descriptions of events that no clinician would ever record: how often a patient
+was mobilised, how long a deterioration went unnoticed, whether a protocol was
+followed. This is documentation of the unspoken, and it converges directly with
+ambient scribing (Section~\ref{sec:deployed}) toward a single ambition---a
+record that reflects what happened rather than what someone had time to type.
+
+The authors are explicit that this ambition is unrealised. Transformation into
+clinical applications at scale must overcome rigorous clinical validation,
+appropriate data privacy, and model transparency \citep{haque2020ambient}. Six
+years on, the privacy constraint in particular has proven binding: continuous
+video capture in patient rooms raises consent, surveillance, and
+data-governance questions that no technical measure fully resolves, and which
+disproportionately affect patients least able to object.
+
+%=============================================================================
+\section{Large Multimodal Models: Collapsing the Modality Boundary}
+\label{sec:lmm}
+
+Large multimodal models process images and text within a single architecture,
+which matters clinically because diagnosis is inherently multimodal. A
+radiologist reading a chest film reads the indication, the prior report, and
+the film together; a system that sees only pixels is doing a different and
+easier job.
+
+Med-Gemini represents the most thoroughly evaluated line of this work
+\citep{yang2024medgemini}. Built on Gemini's multimodal capabilities and
+fine-tuned across 2D and 3D radiology, histopathology, ophthalmology,
+dermatology, and genomic data, Med-Gemini-2D set a new standard for AI-based
+chest X-ray report generation under expert evaluation, exceeding previous best
+results on two datasets by absolute margins of 1\% and 12\%. Under blinded
+expert review, 57\% and 96\% of AI-generated reports on normal cases, and 43\%
+and 65\% on abnormal cases, were rated equivalent to or better than the
+original radiologists' reports. Med-Gemini-3D produced the first large
+multimodal model-based report generation for 3D computed tomography volumes.
+
+Those numbers reward careful reading. The performance disparity between normal
+and abnormal cases is the clinically decisive finding: the model is strongest
+precisely where the stakes are lowest, and weakest where a missed finding
+causes harm. The wide spread between datasets (57\% versus 96\% on normal
+cases) further indicates substantial sensitivity to institutional distribution.
+
+\begin{table}[htbp]
+\centering
+\caption{Representative large multimodal models in clinical use, by
+specialisation strategy. The field is split between broad medical foundation
+models and narrow high-performance specialists.}
+\label{tab:lmm}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}P{2.4cm} P{2.7cm} L@{}}
+\toprule
+\textbf{Model} & \textbf{Strategy} & \textbf{Scope and reported position} \\
+\midrule
+Med-Gemini & Broad medical foundation model & 2D and 3D radiology,
+pathology, ophthalmology, dermatology, genomics; first LMM-based 3D CT report
+generation \citep{yang2024medgemini} \\
+\addlinespace[2pt]
+LLaVA-Med & Broad, efficiently trained & General biomedical vision--language
+assistant, trained at low cost from a general-domain base
+\citep{li2023llavamed} \\
+\addlinespace[2pt]
+MAIRA-1, RadFM & Radiology specialists & Narrow-domain report generation with
+strong in-domain performance \citep{mmllmreview2025} \\
+\addlinespace[2pt]
+General frontier models & Not medically specialised & GPT-, Claude-, and
+Gemini-class models applied zero-shot across chest radiography, CT, MRI, and
+mammography \citep{mmllmreview2025} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A systematic review of medical multimodal LLMs characterises the split
+directly: some systems, such as MAIRA-1 and RadFM, are specialised for
+radiology, while others, including Med-Gemini and LLaVA-Med, are developed as
+versatile foundation models applicable across medical domains including
+pathology \citep{mmllmreview2025}. Given the inversion described in
+Section~\ref{sec:era4}, the durability of the specialist strategy is an open
+empirical question.
+
+%=============================================================================
+\section{What Is Actually Deployed}
+\label{sec:deployed}
+
+Benchmark performance and clinical deployment are only loosely coupled. The
+application with the strongest real-world evidence base is not diagnosis,
+triage, or prognosis---it is documentation.
+
+\subsection{Ambient documentation}
+
+Ambient AI scribes listen to the clinical encounter and draft the note. The
+task is well-suited to current technology: the ground truth is available in
+the conversation, the clinician reviews and signs every output, and errors are
+caught before they enter the record. Crucially, the intervention targets a
+problem clinicians unambiguously have---documentation burden is a leading
+driver of physician burnout.
+
+The evidence is unusually good for health AI. A three-arm pragmatic randomised
+clinical trial randomised 238 outpatient physicians across 14 specialties 1:1:1
+to Microsoft DAX, Nabla, or usual care between November 2024 and January 2025
+\citep{lukac2025rct}. Results were mixed and instructive: Nabla users showed a
+9.5\% reduction in time-in-note versus control ($p = 0.02$), while DAX users
+showed no significant change ($-1.7\%$, $p = 0.66$), a between-product
+difference of 7.8\% ($p = 0.05$). Pooled across both scribes, wellness measures
+improved---Mini-Z 2.0 scores by $+2.76$ points ($p < 0.001$), physician task
+load by $-35.8$ on a 0--400 scale ($p = 0.01$), and Professional Fulfillment
+Index work exhaustion by $-0.27$ on a 0--4 scale ($p = 0.01$). Clinically
+significant inaccuracies were noted occasionally with both products (2.7 and
+2.8 on a 5-point scale, $p = 0.68$), with one mild adverse event reported.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar,
+  width=0.78\textwidth,
+  height=4.6cm,
+  bar width=20pt,
+  xmin=-12, xmax=3,
+  xlabel={Change in time-in-note versus baseline (\%)},
+  xlabel style={font=\small},
+  symbolic y coords={Usual care, DAX, Nabla},
+  ytick=data,
+  tick label style={font=\small},
+  nodes near coords,
+  nodes near coords style={font=\small\bfseries, text=slate},
+  enlarge y limits=0.35,
+  xmajorgrids=true,
+  grid style={dashed, gray!30},
+  axis lines*=left,
+]
+\addplot[fill=tolgreen, draw=tolgreen!70!black] coordinates {
+  (-9.5,Nabla)
+  (-1.7,DAX)
+  (0,Usual care)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Documentation efficiency in a three-arm randomised trial of ambient AI
+scribes ($n = 238$ physicians, 14 specialties). Only one of the two products
+achieved a statistically significant reduction, illustrating that ``ambient AI
+scribe'' is a category, not a capability. Data from \citet{lukac2025rct}.}
+\label{fig:scribes}
+\end{figure}
+
+Quality-improvement evidence points the same direction. A study of 167
+physicians at UC Irvine Health found significant reductions in note-writing
+time despite increased note length, with physician-reported improvements in
+cognitive demand ($p = 0.031$) and documentation effort ($p = 0.014$), plus
+gains in perceived clinical efficiency and patient-centred care
+\citep{guo2026jamia}. Across health systems, Emory Healthcare reported a 30.7\%
+increase in documentation-related well-being and Mass General Brigham a 21.2\%
+reduction in burnout prevalence after 84 days of use \citep{aha2026scribes}.
+
+The caveats matter. Note length \emph{increased}---AI-drafted notes are longer,
+which shifts burden from the author to every subsequent reader. Product
+differences are large enough that vendor selection materially determines
+outcome. And most evidence is short-horizon; whether efficiency gains persist
+past the novelty period is unestablished.
+
+\subsection{Automated clinical coding}
+
+Clinical coding is the other application at scale. A systematic review
+screening 590 records and including 35 studies through January 2025 found that
+LLM-based systems reliably automate common ICD codes and frequently match or
+surpass professional coders, with macro-F1 generally between 0.70 and 0.96 and
+simulated accuracy reaching as high as 99\% when top-5 predictions are used to
+narrow options for human coders \citep{icdreview2025}.
+
+The distribution of that performance is the problem. Rare codes achieved a
+median macro-F1 of only 0.42, improving modestly with data augmentation,
+contrastive retrieval, or graph-based decoders. More seriously, of 35 studies,
+only three conducted external validation and only one used federated learning
+across institutions \citep{icdreview2025}. A literature in which under 10\% of
+studies test outside the development institution is not a literature that
+supports deployment claims.
+
+\begin{table}[htbp]
+\centering
+\caption{Evidence maturity across clinical language technology applications.
+Maturity tracks task constraint and human-review availability far more closely
+than it tracks model capability.}
+\label{tab:maturity}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}P{3.3cm} P{2.7cm} L@{}}
+\toprule
+\textbf{Application} & \textbf{Evidence level} & \textbf{Status} \\
+\midrule
+Ambient documentation & Randomised trials $+$ multi-site QI & Deployed at
+scale; product-dependent effect sizes \citep{lukac2025rct,guo2026jamia,
+aha2026scribes} \\
+\addlinespace[2pt]
+Information extraction & Retrospective, mostly single-site & Mature methods,
+weak external validation \citep{radiology2025openweights} \\
+\addlinespace[2pt]
+Automated ICD coding & Systematic review of 35 studies & Strong on common
+codes, weak on rare; 3/35 externally validated \citep{icdreview2025} \\
+\addlinespace[2pt]
+Report generation (LMM) & Blinded expert review & Promising on normal cases,
+markedly weaker on abnormal \citep{yang2024medgemini} \\
+\addlinespace[2pt]
+Clinical decision support & Benchmarks only & Large exam-to-practice gap;
+44.8\% best on BRIDGE \citep{wu2026bridge} \\
+\addlinespace[2pt]
+Autonomous clinical agents & Early prototypes & No prospective clinical
+evidence \citep{mcp2026perspective} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%=============================================================================
+\section{Six Cross-Cutting Constraints}
+\label{sec:challenges}
+
+\textbf{The evaluation gap.} The field's benchmarks measure the wrong thing.
+Medical licensing examinations were designed to assess human candidates who
+have already completed clinical training; they test recall and reasoning under
+artificially clean conditions. BRIDGE's 44.8\% ceiling against exam scores of
+92 quantifies the divergence \citep{wu2026bridge}, and a growing position
+literature argues for rethinking medical benchmarks entirely---toward
+process-oriented, hallucination-aware, and longitudinal evaluation rather than
+static multiple-choice accuracy \citep{beyondleaderboard2025}. Benchmark
+contamination compounds the problem: models trained on web-scale corpora have
+plausibly seen the test sets.
+
+\textbf{Hallucination and clinical safety.} Fluent, confident, wrong output is
+the characteristic LLM failure and the one least compatible with clinical use.
+Work published in 2025 proposed a structured response---an error taxonomy for
+classifying LLM outputs, an experimental structure for iterative comparison, a
+clinical safety framework for grading the harm each error class could cause,
+and a graphical interface (CREOLA) to operationalise the process
+\citep{creola2025}. The framing matters: hallucination is not one phenomenon
+but several, and a fabricated citation, an incorrect dose, and an omitted
+finding require entirely different mitigations.
+
+\textbf{Equity and bias.} Clinical notes encode clinician attitudes as well as
+clinical facts. Stigmatising descriptors such as ``aggressive'' or
+``resistant'' appear disproportionately in notes about Black patients and
+other marginalised groups \citep{plosone2024stigma}. When language models are
+trained on or reason over these notes, the bias does not merely persist---it
+propagates and scales. A 2026 study found that stigmatising language in
+documentation biases LLMs toward less aggressive management, effectively
+automating disparities in care \citep{stigma2026}. There is a partial
+counter-current: GPT-4-class models can detect biased language, identify its
+modifiable contributors, and propose physician-endorsed revisions, and work on
+integrating fairness-awareness directly into clinical language processing
+models is advancing \citep{fairness2026}. The technology is thus both vector
+and potential remedy, and which role dominates is a design and governance
+choice rather than a technical inevitability.
+
+\textbf{Privacy and PHI.} Clinical text is protected health information, and
+sending it to a third-party API is a disclosure. De-identification is the
+standard mitigation and remains imperfect; adversarial benchmarks such as
+ASQ-PHI have been developed specifically to stress-test de-identification while
+measuring the utility cost of redaction \citep{asqphi2026}. A distinct output
+problem compounds the input problem: a model can leak PHI it was never
+supposed to retain. This is a principal driver of the small-model,
+on-premises architecture described in Section~\ref{sec:era4}
+\citep{slm2026privacy}.
+
+\textbf{Regulation.} The regulatory picture is fragmenting across
+jurisdictions. In the United States, the FDA's 2025 guidance set advanced a
+lifecycle approach to AI-enabled device software functions and finalised
+Predetermined Change Control Plans, which permit validated model updates
+without full resubmission---a necessary accommodation for systems that improve
+continuously \citep{fda2025guidance}. However, clinical decision support tools
+meeting the four Cures Act CDS exemption criteria---principally that the
+clinician can independently review the basis for the recommendation---are not
+regulated as devices at all \citep{bpc2025fda}. The European Union takes the
+opposite posture: the AI Act, in force since 2024 with phased application from
+February 2025, classifies AI informing clinical decisions as high-risk,
+triggering conformity assessment, transparency, and human-oversight
+obligations \citep{euaiact2024}. The result is that an identical system may be
+an unregulated productivity tool in one market and a high-risk regulated system
+in another.
+
+\begin{cautionbox}{The regulatory asymmetry}
+The Nature Medicine finding that general-purpose models outperform
+FDA-associated clinical AI products \citep{vishwanath2026nature} exposes a
+structural gap: the better-performing systems are the ones subject to the least
+oversight. Physicians querying a general chatbot operate entirely outside the
+device framework, while vendors who submitted to review are competitively
+disadvantaged. No current regulatory instrument addresses this cleanly.
+\end{cautionbox}
+
+\textbf{Generalisation and external validation.} The single most consistent
+methodological weakness across every application area is the absence of
+external validation. Three of 35 ICD coding studies validated outside the
+development institution \citep{icdreview2025}; a large share of published
+clinical NLP results derive from MIMIC and thus from one hospital's intensive
+care unit \citep{johnson2016mimic}. Clinical language varies by institution,
+specialty, region, and language, and performance reported on one distribution
+carries little information about another.
+
+%=============================================================================
+\section{Outlook: 2026--2030}
+\label{sec:future}
+
+\textbf{From models to agents.} The clearest near-term direction is the shift
+from systems that answer questions to systems that take actions---retrieving
+records, reconciling medications, drafting orders, following up results. This
+requires standardised, secure access to heterogeneous clinical systems, and the
+Model Context Protocol has emerged as a candidate substrate, providing a common
+interface to EHRs, imaging archives, laboratory systems, and scheduling
+platforms \citep{mcp2026perspective}. Prototypes are appearing quickly---agents
+that summarise charts, determine cancer staging, and draft guideline-compliant
+treatment plans---but there is as yet no prospective clinical evidence for any
+of them. The governance question is unsolved: an agent that acts rather than
+advises falls outside the Cures Act CDS exemption entirely, because the
+clinician is no longer independently reviewing the basis for each decision.
+
+\textbf{EHR foundation models.} A parallel line treats the structured
+longitudinal record, rather than text, as the pretraining corpus. Multi-centre
+work indicates that shared EHR foundation models improve prediction performance
+and are 60--90\% more sample-efficient than training local models from scratch
+\citep{stanford2025ehrfm}. This is the most plausible route to making clinical
+AI viable for institutions without research informatics capacity, and it
+directly attacks the external-validation problem by making cross-site
+adaptation cheap.
+
+\textbf{Consolidation of the small-model tier.} The privacy, cost, and latency
+advantages of fine-tuned small models running inside the institutional
+perimeter are structural rather than temporary
+\citep{slm2026privacy,synthdistill2025}. Expect a stable two-tier
+architecture: frontier models for open-ended reasoning under appropriate data
+governance, small local models for high-volume extraction over raw PHI.
+
+\textbf{Evaluation science as the binding constraint.} If one prediction in
+this report is safe, it is that evaluation---not capability---will determine
+the pace of clinical adoption through 2030. The needed work is well
+identified: process-oriented and hallucination-aware benchmarks, longitudinal
+and multi-site validation, and careful calibration of automated evaluation.
+LLM-as-a-judge methods are proliferating in healthcare, and a 2026 scoping
+analysis documents both their utility and the unresolved question of how well
+they align with human expert judgement \citep{llmjudge2026}---a question that
+must be settled before automated evaluation can substitute for clinical review.
+
+\begin{table}[htbp]
+\centering
+\caption{Outlook by horizon. Confidence reflects the strength of current
+evidence, not the desirability of the outcome.}
+\label{tab:roadmap}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}P{2.2cm} L P{2.3cm}@{}}
+\toprule
+\textbf{Horizon} & \textbf{Expected development} & \textbf{Confidence} \\
+\midrule
+2026--2027 & Ambient documentation becomes standard of practice; two-tier
+frontier/local model architecture consolidates; real-world benchmarks displace
+exam benchmarks in credible evaluation & High \\
+\addlinespace[2pt]
+2027--2028 & EHR foundation models enable cross-institution transfer;
+confidence-aware OCR pipelines become standard for scanned intake; fairness
+auditing enters routine validation & Moderate \\
+\addlinespace[2pt]
+2028--2030 & Agentic systems act under supervision in constrained workflows;
+regulatory convergence on continuously updating models; multimodal record
+integration across text, image, and ambient sensing & Speculative \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%=============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+The history of clinical language technology is a sequence of dissolved
+bottlenecks. Rule-based systems dissolved the problem of extracting structure
+from narrative but created a rule-authoring bottleneck. Statistical learning
+dissolved rule authoring but required annotated corpora, which shared tasks
+supplied at the cost of a feature-engineering bottleneck. Transformers
+dissolved feature engineering but still demanded labelled data per task.
+Foundation models dissolved the labelling requirement altogether.
+
+Each transition made the technology more capable and less legible. The current
+bottleneck is the one the field is least equipped to address, because it is not
+a modelling problem: we can no longer reliably tell whether these systems work.
+The 44.8\% ceiling on real clinical tasks against exam scores near 92
+\citep{wu2026bridge}, the three-in-thirty-five external validation rate in
+automated coding \citep{icdreview2025}, and the finding that the
+best-performing systems are the least regulated \citep{vishwanath2026nature}
+all point to the same conclusion.
+
+The applications that have succeeded share a specific structure: a constrained
+task, an available ground truth, and a clinician reviewing every output before
+it takes effect. Ambient documentation satisfies all three, which is why it has
+randomised evidence while clinical decision support has benchmarks. The
+sensible strategy for the remainder of this decade is to build more
+applications with that structure while investing seriously in the evaluation
+science required to safely relax it---rather than to assume that rising
+benchmark scores will, on their own, produce clinical benefit.
+
+%=============================================================================
+\appendix
+\newpage
+\section{Research Methods and Source Provenance}
+\label{app:methods}
+
+This appendix documents how the evidence in this report was gathered, in the
+interest of reproducibility and honest appraisal of its limits.
+
+\subsection{Design}
+
+This is a \emph{narrative synthesis} with structured searching. It is
+explicitly not a systematic review: there was no protocol registration, no
+dual independent screening, no formal risk-of-bias instrument, and no
+quantitative pooling. Readers should weight it accordingly.
+
+\subsection{Search strategy}
+
+All searching was conducted on 6 August 2026 using an agentic research
+workflow combining live web search with targeted retrieval of primary sources.
+Twelve structured queries were executed, organised around the report's
+analytical structure: (i) historical rule-based clinical NLP and its evolution;
+(ii) LLM clinical benchmarks and evaluations, 2025--2026; (iii) OCR and
+document AI for handwritten and scanned clinical records; (iv) large multimodal
+models for medical imaging and report generation; (v) ambient AI documentation
+trials and burnout outcomes; (vi) hallucination, de-identification, PHI, and
+regulatory frameworks; (vii) i2b2/n2c2 shared-task and corpus history; (viii)
+bias, equity, and stigmatising language in clinical documentation; (ix) ambient
+intelligence and clinical computer vision; (x) automated ICD coding with LLMs;
+(xi) agentic clinical AI and EHR foundation models; and (xii) privacy-preserving
+small and open-weight clinical models.
+
+\subsection{Source verification}
+
+Where a source carried substantial analytical weight, the primary record was
+retrieved and read directly rather than relied upon in summary. Sources
+verified this way include the JAMIA ambient documentation study
+\citep{guo2026jamia}, from which authorship, volume, pagination, DOI, sample
+sizes, and $p$-values were confirmed; the randomised ambient scribe trial
+\citep{lukac2025rct}, from which all effect sizes and significance levels were
+confirmed; and the BRIDGE benchmark record \citep{wu2026bridge}, from which
+task counts, language coverage, model counts, and revision history were
+confirmed. Bibliographic details for several 2025--2026 sources were
+established from search-result metadata where the publisher record was behind
+an authentication redirect; these are marked in the bibliography with the
+information available.
+
+\subsection{Source quality tiering}
+
+Evidence was weighted in three tiers. Tier 1 comprised peer-reviewed primary
+studies and systematic reviews in indexed journals (Nature Medicine, Nature
+Biomedical Engineering, JAMIA, Radiology, npj Digital Medicine, PLOS ONE),
+which carry the report's substantive claims. Tier 2 comprised preprints
+(arXiv, medRxiv) with sufficient methodological detail to assess, used for
+recent results where no peer-reviewed equivalent exists and flagged as
+preprints in the bibliography. Tier 3 comprised institutional, industry, and
+trade sources, used only for deployment context---never for effect
+estimates---and identified as such in the text.
+
+\subsection{Limitations}
+
+Four limitations bear directly on interpretation. \emph{Search-engine
+mediation}: coverage depended on a commercial web index rather than systematic
+database queries against MEDLINE or Embase, so relevant literature was
+certainly missed. \emph{Recency skew}: the report deliberately over-samples
+2025--2026 evidence to characterise the present state, which under-represents
+consolidated older findings. \emph{Language and geography}: sources are
+overwhelmingly English-language and weighted toward US and European health
+systems, a notable weakness given that BRIDGE's multilingual findings are
+central to the argument. \emph{Publication bias}: negative results in clinical
+AI remain under-published, so reported performance across every application
+area in this report should be read as an upper bound.
+
+\subsection{Tooling}
+
+Research and document production used an agentic workflow: structured web
+search and page retrieval for evidence gathering, with manual verification of
+primary records; and a LaTeX toolchain for typesetting, with the bibliography
+maintained in BibTeX and rendered in numeric (Vancouver-style) format via
+\texttt{natbib}. Figures were produced natively in TikZ and \texttt{pgfplots}
+from the reported figures cited in each caption, with no external image assets.
+
+\newpage
+\section{Abbreviations}
+\label{app:abbr}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}P{2.2cm} L@{}}
+\toprule
+\textbf{Term} & \textbf{Expansion} \\
+\midrule
+CDS & Clinical decision support \\
+CRF & Conditional random field \\
+cTAKES & Clinical Text Analysis and Knowledge Extraction System \\
+CV & Computer vision \\
+DAX & Dragon Ambient eXperience \\
+EHR & Electronic health record \\
+i2b2 & Informatics for Integrating Biology and the Bedside \\
+ICD & International Classification of Diseases \\
+LMM & Large multimodal model \\
+LLM & Large language model \\
+LSP-MLP & Linguistic String Project -- Medical Language Processor \\
+MCP & Model Context Protocol \\
+MIMIC & Medical Information Mart for Intensive Care \\
+n2c2 & National NLP Clinical Challenges \\
+NER & Named entity recognition \\
+NLP & Natural language processing \\
+OCR & Optical character recognition \\
+PCCP & Predetermined Change Control Plan \\
+PHI & Protected health information \\
+QI & Quality improvement \\
+UMLS & Unified Medical Language System \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%=============================================================================
+\newpage
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

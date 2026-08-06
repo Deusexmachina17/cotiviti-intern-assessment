@@ -1,0 +1,32 @@
+*** SYNTHETIC NOTE -- NOT REAL PATIENT DATA -- AUTHORED FOR DEMONSTRATION ***
+
+EMERGENCY DEPARTMENT NOTE -- adversarial case for negation and context handling
+Patient: [SYNTHETIC-003]     Age: 59     Date: 2026-01-09
+
+HPI:
+59-year-old presents with atypical chest discomfort. Patient denies a history of
+myocardial infarction. No evidence of congestive heart failure on exam. Father
+had coronary artery disease at age 55 and a brother with type 2 diabetes.
+
+Differential includes pneumonia, though the patient has no fever and no cough.
+Consider atrial fibrillation given palpitations reported by triage, but rhythm
+strip shows normal sinus.
+
+REVIEW OF SYSTEMS:
+Negative for asthma. Denies COPD. Patient states prior evaluation for cirrhosis
+was negative. No history of end stage renal disease.
+
+OBJECTIVE:
+Troponin negative x2. ECG normal sinus rhythm without ischemic changes.
+Chest x-ray clear -- pneumonia was ruled out.
+
+ASSESSMENT AND PLAN:
+Atypical chest pain, low risk. Myocardial infarction ruled out by serial
+troponins. Discharged home in stable condition.
+
+Screen for major depressive disorder at primary care follow-up given reported
+stress. Return to the emergency department if symptoms of myocardial infarction
+develop -- crushing chest pain, radiation to arm or jaw, diaphoresis.
+
+Patient counseled on risk of peripheral vascular disease given smoking history.
+No active peripheral vascular disease identified today.

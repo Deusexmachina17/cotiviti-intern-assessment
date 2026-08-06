@@ -1,0 +1,36 @@
+*** SYNTHETIC NOTE -- NOT REAL PATIENT DATA -- AUTHORED FOR DEMONSTRATION ***
+
+CARDIOLOGY FOLLOW-UP
+Patient: [SYNTHETIC-002]     Age: 74     Date: 2026-02-27
+
+SUBJECTIVE:
+Patient seen for 3-month cardiology follow-up. Reports dyspnea on exertion after
+one flight of stairs, improved from two months ago. Denies orthopnea and denies
+paroxysmal nocturnal dyspnea. No syncope.
+
+OBJECTIVE:
+BP 124/76, HR 78 irregular. JVP not elevated. Lungs with scattered expiratory
+wheeze. Trace bilateral ankle edema.
+Echo from 02/2026: LVEF 38%, moderate LV dilation.
+
+ASSESSMENT AND PLAN:
+
+1. Chronic systolic heart failure -- NYHA class II, stable on current regimen.
+   LVEF 38% on recent echo. Continue carvedilol 12.5 mg BID and sacubitril/
+   valsartan. Daily weights reviewed with patient. Repeat echo in 6 months.
+
+2. Atrial fibrillation -- rate controlled today at 78. Continue apixaban 5 mg
+   BID for stroke prophylaxis. CHA2DS2-VASc reviewed.
+
+3. Coronary artery disease -- known, no anginal symptoms. Continue aspirin and
+   atorvastatin. No further workup indicated at this time.
+
+4. COPD -- patient reports increased albuterol use over the winter. Spirometry
+   ordered. Continue tiotropium daily. Counseled on inhaler technique.
+
+5. Major depressive disorder -- patient endorses low mood and anhedonia since
+   spouse's death. Started sertraline 50 mg daily. Will reassess in 4 weeks.
+
+6. Morbid obesity -- BMI 41. Discussed referral to weight management program.
+
+Follow up in 3 months or sooner if symptoms worsen.

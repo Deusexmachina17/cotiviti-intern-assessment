@@ -1,0 +1,43 @@
+*** SYNTHETIC NOTE -- NOT REAL PATIENT DATA -- AUTHORED FOR DEMONSTRATION ***
+
+OFFICE VISIT / ANNUAL WELLNESS
+Patient: [SYNTHETIC-001]     Age: 68     Date: 2026-03-14
+
+SUBJECTIVE:
+Patient returns for routine follow-up. Reports good adherence to medications.
+Denies chest pain, shortness of breath, or lower extremity edema. No evidence of
+hypoglycemic episodes since last visit. Family history of type 2 diabetes in
+mother and maternal grandmother.
+
+PAST MEDICAL HISTORY:
+Type 2 diabetes mellitus
+Chronic kidney disease stage 4
+Essential hypertension
+Rheumatoid arthritis
+Hyperlipidemia
+
+OBJECTIVE:
+BP 138/82. Weight stable. Foot exam performed, protective sensation intact
+bilaterally, no ulceration.
+Labs reviewed: A1c 8.1% (up from 7.4%), eGFR 24 mL/min/1.73m2, creatinine 2.4.
+
+ASSESSMENT AND PLAN:
+
+1. Type 2 diabetes with diabetic nephropathy -- worsening glycemic control.
+   A1c up to 8.1%. Increasing metformin is contraindicated given renal function.
+   Starting semaglutide 0.25 mg weekly. Recheck A1c in 3 months.
+
+2. Chronic kidney disease stage 4 -- eGFR 24, declining from 28 six months ago.
+   Continue losartan 50 mg daily. Nephrology referral placed today. Reviewed
+   dietary protein restriction with patient.
+
+3. Rheumatoid arthritis -- listed in history, no active complaints raised today
+   and no exam or medication changes made this visit.
+
+4. Pneumonia -- ruled out on chest imaging obtained last week for cough.
+
+5. Health maintenance -- discussed screening for major depressive disorder,
+   PHQ-9 negative. Return if symptoms of congestive heart failure develop
+   (weight gain, orthopnea, swelling).
+
+Return to clinic in 3 months.

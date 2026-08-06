@@ -1,0 +1,77 @@
+{
+  "conditions": [
+    {
+      "icd10": "I50.22",
+      "label": "Chronic systolic heart failure",
+      "evidence": "Chronic systolic heart failure -- NYHA class II, stable on current regimen.",
+      "assertion": "present",
+      "meat_monitor": true,
+      "meat_evaluate": true,
+      "meat_assess": true,
+      "meat_treat": true,
+      "reasoning": "Systolic type and NYHA class documented, LVEF 38% evaluated, carvedilol and sacubitril/valsartan continued."
+    },
+    {
+      "icd10": "I48.91",
+      "label": "Atrial fibrillation, unspecified",
+      "evidence": "Atrial fibrillation -- rate controlled today at 78. Continue apixaban 5 mg BID for stroke prophylaxis.",
+      "assertion": "present",
+      "meat_monitor": true,
+      "meat_evaluate": false,
+      "meat_assess": true,
+      "meat_treat": true,
+      "reasoning": "Rate monitored, CHA2DS2-VASc reviewed, anticoagulation continued."
+    },
+    {
+      "icd10": "J44.9",
+      "label": "COPD, unspecified",
+      "evidence": "COPD -- patient reports increased albuterol use over the winter. Spirometry ordered. Continue tiotropium daily.",
+      "assertion": "present",
+      "meat_monitor": true,
+      "meat_evaluate": false,
+      "meat_assess": true,
+      "meat_treat": true,
+      "reasoning": "Symptom change monitored, spirometry ordered, tiotropium continued."
+    },
+    {
+      "icd10": "I25.10",
+      "label": "Atherosclerotic heart disease of native coronary artery",
+      "evidence": "Coronary artery disease -- known, no anginal symptoms. Continue aspirin and atorvastatin.",
+      "assertion": "present",
+      "meat_monitor": false,
+      "meat_evaluate": false,
+      "meat_assess": true,
+      "meat_treat": true,
+      "reasoning": "Correctly documented and MEAT-supported, but CAD without angina carries no HCC -- coding it adds no RAF."
+    },
+    {
+      "icd10": "F32.9",
+      "label": "Major depressive disorder, unspecified",
+      "evidence": "Major depressive disorder -- patient endorses low mood and anhedonia since spouse's death. Started sertraline 50 mg daily.",
+      "assertion": "present",
+      "meat_monitor": false,
+      "meat_evaluate": false,
+      "meat_assess": true,
+      "meat_treat": true,
+      "reasoning": "Clearly diagnosed and treated, but severity is not documented, so only the unspecified code applies and it carries no HCC."
+    },
+    {
+      "icd10": "E66.01",
+      "label": "Morbid (severe) obesity",
+      "evidence": "Morbid obesity -- BMI 41. Discussed referral to weight management program.",
+      "assertion": "present",
+      "meat_monitor": false,
+      "meat_evaluate": true,
+      "meat_assess": true,
+      "meat_treat": false,
+      "reasoning": "BMI documented and referral discussed; obesity HCCs were removed in the V28 model."
+    }
+  ],
+  "documentation_gaps": [
+    "Major depressive disorder is documented and actively treated but severity is not stated. F32.9 (unspecified) maps to no HCC; documenting 'moderate' or 'severe' would support F32.1/F32.2 and open HCC155. This is the highest-value gap in this note.",
+    "Heart failure is documented as systolic -- good. Confirm whether acuity (acute on chronic) applies, as it can affect code selection."
+  ],
+  "_provenance": "authored-reference",
+  "_model": "claude-opus-5",
+  "_note": "Hand-authored fixture matching the Extraction schema so the demo runs offline. NOT captured model output. Run with --live to replace."
+}
