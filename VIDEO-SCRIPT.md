@@ -1,0 +1,241 @@
+# Video Script — 5-Minute Assessment Walkthrough
+
+**Target runtime: 4:30–4:45.** Hard limit is 5:00.
+
+The script is **689 spoken words**. That works out to:
+
+| Your pace | Runtime |
+|---|---|
+| Slow and deliberate (135 wpm) | 5:06 — **too long; use the cut below** |
+| Normal presentation pace (145 wpm) | 4:45 ✅ |
+| Brisk (155 wpm) | 4:26 ✅ |
+
+**Time yourself reading it aloud once before you record.** If your first run is over 4:50, drop the Trend 3 section (marked ✂️) — that removes ~40 words and about 18 seconds without breaking the argument.
+
+Don't rush to fit more in. Finishing 20 seconds early reads as controlled; going 10 seconds over reads as careless.
+
+---
+
+## Part 1 — Before you record
+
+### Set the room up
+
+- **Camera at eye level.** Stack books under the laptop if you need to. Shooting up your nose is the single most common self-recorded-video mistake.
+- **Light in front of you, not behind.** Face a window or a lamp. A bright window *behind* you turns you into a silhouette.
+- **Close the door, silence your phone**, and quit Slack/Mail/Messages so no notification banner appears mid-screenshare.
+- **Plain background.** A wall is better than a messy room. Avoid virtual backgrounds — they flicker around your head and look cheap.
+- Wear something plain and solid. No busy patterns; they shimmer on video.
+
+### Set the screen up
+
+1. **Open `Report.docx` in Microsoft Word** and confirm it is 2 pages plus references on page 3. I verified pagination through Pages; Word can differ by a line or two. If it spills to a 4th page, tell me and I'll tighten it.
+2. **Open `Presentation.pptx` in PowerPoint**, press ⌘⇧⏎ to enter presenter mode once, and click through all 10 slides to confirm the charts render.
+3. **Start the demo app** and leave it running before you hit record:
+   ```bash
+   cd ~/Desktop/cotiviti-intern-assessment && .venv/bin/streamlit run poc/app.py
+   ```
+4. **Optional but recommended — make the demo live.** If you export your API key first, the app makes real Claude calls and the source badge turns green instead of yellow. A live call on camera is meaningfully more impressive than a fixture:
+   ```bash
+   export ANTHROPIC_API_KEY=sk-ant-...
+   .venv/bin/python poc/run.py --live      # populates the cache once, so the UI is fast
+   ```
+5. **Set your display to 1920×1080** if possible, and bump the browser zoom to ~110% so text is readable in a compressed video.
+6. **Arrange two windows only:** PowerPoint and the browser. Practice ⌘-Tab between them so the switch is quick and clean.
+
+### Record with Zoom (you already have it)
+
+Zoom is the easiest path because it captures your camera *and* the screenshare into a single MP4 — no editing, no format conversion.
+
+1. Open Zoom → **New Meeting** (just you).
+2. Turn the camera **on**. Check your framing: head and shoulders, eyes about a third down from the top.
+3. Click **Share Screen** → share the **PowerPoint window** (not the whole desktop — that hides notifications).
+4. Your camera thumbnail stays in the corner. Drag it somewhere that doesn't cover slide content.
+5. Click **Record** → **Record on this Computer**.
+6. Wait 3 seconds in silence, then start speaking. That silent margin makes trimming easy.
+7. When you finish, stop recording and end the meeting. Zoom writes `zoom_0.mp4` to `~/Documents/Zoom/...`.
+8. Rename it to `Video.mp4` and move it into the repo root.
+
+> If Zoom gives you trouble, PowerPoint's own **Slide Show → Record Slide Show** can embed your camera and export MP4 — but it only records slides, not the browser. You would have to record the demo separately and stitch the two files, which needs `ffmpeg` (not currently installed). Use Zoom.
+
+---
+
+## Part 2 — The script
+
+Cues in `[brackets]` are actions, not words to say. Everything else is spoken.
+
+---
+
+### `[0:00–0:18]` — Opening · Slide 1 · **look at the camera, not the screen**
+
+> Hi, I'm Abdul Naafe. I chose clinical natural language technology — the systems that turn a doctor's written notes into data a computer can use.
+>
+> I'll cover where the field stands, show you a prototype I built, and finish with three recommendations.
+
+*Delivery: smile, slow down. These two sentences set the tone for everything after.*
+
+---
+
+### `[0:18–0:50]` — The concept · **Slide 2**
+
+> About 80% of an electronic health record is free text — notes, letters, reports — and none of it is queryable.
+>
+> Five layers of technology exist to fix that — from OCR at the front door, digitizing faxes and scans, through to multimodal models that read text and images together.
+>
+> The field moved through four eras to get here, each solving the previous bottleneck. Today's is different. It isn't that models can't do the work — it's that we can't tell whether they're doing it correctly.
+
+*Delivery: gesture across the row of boxes on "five layers." Land hard on the last sentence — it's the thesis.*
+
+---
+
+### `[0:50–1:12]` — Trend 1 · **Slide 3**
+
+> Here's the evidence. A 2026 study called BRIDGE tested 95 language models on 87 tasks built from real clinical data.
+>
+> The best model scores about 92 on medical licensing exams. On real clinical work, it got 44.8 percent.
+>
+> Exam scores don't predict clinical performance — and the industry still buys on exam scores.
+
+*Delivery: pause a beat after "44.8 percent." Let the chart do the work.*
+
+---
+
+### `[1:12–1:38]` — Trend 2 · **Slide 4**
+
+> Second finding, and this one's strategic. Nature Medicine put two purpose-built clinical AI products against three general-purpose chatbots, with twelve doctors reviewing blind.
+>
+> The general-purpose models won all three. The specialized products did about as well as a Google search summary.
+>
+> So the model itself is becoming a commodity. Whatever the durable advantage is here, it isn't the model.
+
+---
+
+### `[1:38–1:52]` — Trend 3 · **Slide 5** · ✂️ *cut this section entirely if you're running long*
+
+> Third — look at what's deployed. AI scribes have randomized-trial evidence. Autonomous diagnosis has benchmarks and little else. The difference is structure: scribes have a narrow task and a clinician checking every output.
+
+---
+
+### `[1:56–2:24]` — Setting up the demo · **Slide 7**
+
+> So I built something with that shape — a risk-adjustment coding assistant.
+>
+> Quick vocabulary. A patient's diagnoses map to HCC categories, which drive a RAF score, which drives payment. And a diagnosis only counts if the note shows the doctor acted on it — monitored, evaluated, assessed, or treated it. Coders call that MEAT.
+>
+> My prototype reads a note two ways and compares them.
+
+*Delivery: this is the one place you must be crisp — it's the setup that makes the demo land. Practice this paragraph twice as much as the others.*
+
+---
+
+### `[2:24–3:50]` — **LIVE DEMO** · `[⌘-Tab to the browser]`
+
+> `[Note 1 already selected]`
+>
+> On the left I pick a chart — a diabetes and kidney-disease patient.
+>
+> Two pipelines ran on it. The first is the old approach — pattern matching with negation detection, the way this was done in the nineties. The second is Claude, which also judges MEAT.
+>
+> `[point at the three metrics]`
+>
+> The rule engine says this chart supports a RAF of 0.809. The model says 0.386. That gap is codes the rules would submit that the note doesn't support.
+>
+> `[scroll to the comparison table]`
+>
+> Red rows are the disagreements. Type 2 diabetes — the rules caught it, but it's the patient's *mother's* diabetes. Rheumatoid arthritis — the patient genuinely has it, but the note records no exam and no medication change this visit. No MEAT, so it isn't codeable this year.
+>
+> `[expand one Evidence panel]`
+>
+> Every code is tied to a direct quote, so a reviewer verifies it in seconds.
+>
+> `[point to Documentation gaps]`
+>
+> It flags the reverse problem too — where better documentation would legitimately raise the score.
+>
+> `[switch to note_03.txt]`
+>
+> Now the hard case — an emergency-department note where nearly everything is ruled out or belongs to a relative. The correct answer is zero.
+>
+> The model returns zero. The rule engine still submits 0.384 — a heart attack that was ruled out, and the *father's* coronary disease.
+>
+> Across three charts, 42 percent of what the rule engine submits isn't supported.
+
+*Delivery: move the mouse slowly and deliberately — fast cursor movement is disorienting on video. Pause a full second after each scroll so the viewer's eye catches up.*
+
+---
+
+### `[3:50–4:25]` — Recommendations · `[⌘-Tab to PowerPoint]` · **Slide 9**
+
+> That leads to three recommendations.
+>
+> One — build this. A documentation-integrity service that flags unsupported codes before submission and surfaces gaps where notes are too thin. It serves payment accuracy and audit defensibility at once.
+>
+> Two — an evaluation harness that tests models on real Cotiviti work, not medical exams. Cheapest of the three, and it has to come first: without it you can't tell whether the first one works.
+>
+> Three — a two-tier architecture. Small fine-tuned models on your own infrastructure for high-volume patient data, frontier models for open-ended reasoning. That controls privacy exposure and cost together.
+
+---
+
+### `[4:25–4:40]` — Close · **Slide 10** · **look back at the camera**
+
+> The through-line: models are no longer the differentiator, and benchmarks don't predict real performance.
+>
+> Both favor a company that already has the data, the coding expertise, and the payer relationships. Cotiviti's advantage is grounding and evaluating models — not building them.
+>
+> Thank you.
+
+*Delivery: stop talking. Hold still and smile for two full seconds before stopping the recording. Don't trail off with "yeah, so… that's it."*
+
+---
+
+## Part 3 — Delivery notes
+
+**Slow down.** Nerves add roughly 20% to your speaking rate. If you sound slightly too slow to yourself, you're at the right pace for a viewer.
+
+**Read it once, then stop reading it.** Don't recite this word-for-word — eyes tracking across a script is visible and reads as unprepared. Learn the *beats* of each section and let the wording vary. The script exists to guarantee you cover everything in five minutes, not to be performed exactly.
+
+**Look at the camera lens for the open and close.** Not at your own image, not at the slides. The middle sections can be screen-focused; the bookends are where you connect.
+
+**Practice the demo twice before recording.** Every click, in order. The failure mode is clicking the wrong note and improvising.
+
+**Don't apologize.** No "sorry, let me find that," no "this is a bit rough." If you fumble, pause, breathe, and restate the sentence cleanly. Nobody minds a two-second pause; everyone notices an apology.
+
+**Do a 30-second test recording first.** Watch it back. Check three things: can you be heard clearly, is your face lit, is the on-screen text readable.
+
+**Expect 3 or 4 takes.** That's normal. It is not a sign you're bad at this.
+
+---
+
+## Part 4 — Anticipated questions
+
+Have short answers ready in case the interview follows up:
+
+**"Are the LLM results real model output?"**
+> Not in the shipped fixtures — those are hand-authored to the schema so the demo runs without an API key, and the tool labels them as such on screen. Passing `--live` makes real Claude calls. I flagged that in the README rather than blur the distinction.
+
+**"Are the RAF weights real?"**
+> No. It's a 24-row illustrative subset that mirrors the CMS-HCC V28 structure. The real model has around 9,500 mapped codes, plus hierarchies and demographic terms I didn't implement. The mechanism is the point, not the numbers.
+
+**"Is 42% a real finding?"**
+> It characterizes three synthetic charts I wrote. It demonstrates a mechanism — rules can't judge MEAT — not a validated rate. A real number would need annotated charts and external validation.
+
+**"Why compare against rules? Nobody ships pure NegEx anymore."**
+> Fair. It's the clearest way to isolate what the language model adds, and rule components still sit inside production pipelines for negation and sectioning. The same comparison would work against a fine-tuned BERT baseline — that would be the natural next step.
+
+---
+
+## Part 5 — After recording
+
+1. Rename the file to `Video.mp4` and move it to the repo root.
+2. **Watch it all the way through once.** Check audio, check that the runtime is under 5:00.
+3. **Check the file size.** GitHub rejects files over 100 MB. If Zoom's output is large:
+   ```bash
+   brew install ffmpeg
+   ffmpeg -i Video.mp4 -vcodec libx264 -crf 28 -preset slow Video-compressed.mp4
+   ```
+   Then replace the original with the compressed version.
+4. Add `Resume.pdf` to the repo root.
+5. Commit and push:
+   ```bash
+   cd ~/Desktop/cotiviti-intern-assessment && git add -A && git commit -m "Add video walkthrough and resume" && gh repo create cotiviti-intern-assessment --public --source=. --push
+   ```
+6. Share the repo with `jesus.hurtado@cotiviti.com`, then email the link with the required subject line.
