@@ -34,12 +34,9 @@ Don't rush to fit more in. Finishing 20 seconds early reads as controlled; going
    ```bash
    cd ~/Desktop/cotiviti-intern-assessment && .venv/bin/streamlit run poc/app.py
    ```
-4. **Recommended — make the demo live.** With your API key in `.env`, the app makes real Claude calls and the source badge turns **green** instead of yellow. A live call on camera is meaningfully more impressive than a fixture:
-   ```bash
-   cp .env.example .env        # then paste your key into .env and save
-   .venv/bin/python poc/run.py --live   # warms the cache once, so the UI is fast on camera
-   ```
-   Do this **before** recording — a first live call takes several seconds, and you don't want that pause on video. Once warmed, the UI reads from cache instantly and still shows the green live-api badge.
+4. **Leave the "Live Claude API call" toggle OFF.** The demo runs on the shipped offline fixtures, and the badge will read *"offline reference fixture."* That is the intended, honest state — see the answer prepared in Part 4 if anyone asks about it.
+
+   > Live mode needs a funded Anthropic API account. A Claude.ai Pro/Max subscription does **not** fund the API — it's separate, pay-as-you-go billing, minimum $5. Everything in this script works identically either way, and every number you quote on camera is the same.
 5. **Set your display to 1920×1080** if possible, and bump the browser zoom to ~110% so text is readable in a compressed video.
 6. **Arrange two windows only:** PowerPoint and the browser. Practice ⌘-Tab between them so the switch is quick and clean.
 
