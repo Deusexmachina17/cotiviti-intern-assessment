@@ -96,7 +96,7 @@ text(s, Inches(0.9), Inches(4.55), Inches(11), Inches(0.6),
        RGBColor(0xBF, 0xD4, 0xE8))])
 text(s, Inches(0.9), Inches(5.9), Inches(11), Inches(0.9),
      [[("Abdul Naafe", 16, True, WHITE)],
-      [("Intern Assessment  ·  August 6, 2026", 13, False, RGBColor(0x9F, 0xB4, 0xCC))]])
+      [("Intern Assessment  ·  August 7, 2026", 13, False, RGBColor(0x9F, 0xB4, 0xCC))]])
 
 # ══════════════════════════════════════════════ 2  CONCEPT
 s = slide()
