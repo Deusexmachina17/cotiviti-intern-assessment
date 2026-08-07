@@ -68,7 +68,7 @@ r.font.size = Pt(11)
 byline = doc.add_paragraph()
 byline.alignment = WD_ALIGN_PARAGRAPH.CENTER
 byline.paragraph_format.space_after = Pt(9)
-r = byline.add_run("Abdul Naafe  |  August 6, 2026")
+r = byline.add_run("Abdul Naafe  |  August 7, 2026")
 r.font.size = Pt(9.5)
 
 # ---- 1. concept ----------------------------------------------------------
@@ -331,7 +331,7 @@ note = doc.add_paragraph()
 note.paragraph_format.space_before = Pt(12)
 r = note.add_run(
     "Note. Sources were identified through structured web and literature searching conducted on "
-    "August 6, 2026. Primary records for the JAMIA, ambient-scribe trial, and BRIDGE citations "
+    "August 7, 2026. Primary records for the JAMIA, ambient-scribe trial, and BRIDGE citations "
     "were retrieved and verified directly. Where a publisher record was behind an authentication "
     "redirect, bibliographic details reflect the metadata available and author lists are "
     "abbreviated accordingly."
