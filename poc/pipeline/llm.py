@@ -37,6 +37,30 @@ from pydantic import BaseModel, Field
 
 from .hcc import CROSSWALK
 
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+
+
+def _load_dotenv() -> None:
+    """Read KEY=value lines from a .env file at the repo root into os.environ.
+
+    Keeps the API key out of the repo and out of your shell profile. `.env` is
+    gitignored -- never commit it, especially with a public repository.
+    Existing environment variables always win, so an exported key overrides
+    the file.
+    """
+    env_file = REPO_ROOT / ".env"
+    if not env_file.exists():
+        return
+    for line in env_file.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        os.environ.setdefault(key.strip(), value.strip().strip("'\""))
+
+
+_load_dotenv()
+
 MODEL = os.environ.get("POC_MODEL", "claude-opus-5")
 CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "cached"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -136,6 +160,13 @@ def extract(note: str, *, model: str = MODEL, live: bool = False) -> tuple[list[
 
     # Imported lazily so the offline/cached path needs no API key or SDK call.
     import anthropic
+
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        raise RuntimeError(
+            "ANTHROPIC_API_KEY is not set. Either create a .env file at the repo "
+            "root containing ANTHROPIC_API_KEY=sk-ant-... or export it in your "
+            "shell. Run without --live to use the offline fixtures instead."
+        )
 
     client = anthropic.Anthropic()
     response = client.messages.parse(

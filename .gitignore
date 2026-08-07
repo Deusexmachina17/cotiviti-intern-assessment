@@ -9,3 +9,6 @@ __pycache__/
 *.toc
 *.bbl
 *.blg
+.env
+.env.*
+!.env.example

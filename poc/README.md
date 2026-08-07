@@ -25,12 +25,21 @@ python3 -m venv .venv && .venv/bin/pip install -r poc/requirements.txt
 .venv/bin/streamlit run poc/app.py
 ```
 
-Both run offline against shipped fixtures. To make real API calls:
+Both run offline against shipped fixtures. To make real Claude API calls, put your
+key in a `.env` file at the repo root:
 
 ```bash
-export ANTHROPIC_API_KEY=sk-ant-...
+cp .env.example .env
+```
+
+Open `.env`, paste your key after the `=`, and save. Then:
+
+```bash
 .venv/bin/python poc/run.py --live
 ```
+
+`.env` is gitignored and will never be committed. An exported `ANTHROPIC_API_KEY`
+environment variable also works and takes precedence over the file.
 
 ## How it works
 
