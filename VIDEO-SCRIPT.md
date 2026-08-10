@@ -1,18 +1,17 @@
 # Video Script — 5-Minute Assessment Walkthrough
 
-**Target runtime: 4:30–4:45.** Hard limit is 5:00.
+**Hard limit: 5:00.** The script is **725 spoken words**, which is tight — about **4:50** at a normal 150 words-per-minute pace. That leaves only 10 seconds of margin.
 
-The script is **689 spoken words**. That works out to:
+You have a built-in release valve. The Trend 3 section (slide 5, marked ✂️) can be dropped whole:
 
-| Your pace | Runtime |
-|---|---|
-| Slow and deliberate (135 wpm) | 5:06 — **too long; use the cut below** |
-| Normal presentation pace (145 wpm) | 4:45 ✅ |
-| Brisk (155 wpm) | 4:26 ✅ |
+| Version | Words | Runtime @150 wpm |
+|---|---|---|
+| Full script, all slides | 725 | 4:50 — tight |
+| **Without slide 5 (recommended)** | **678** | **4:31 ✅** |
 
-**Time yourself reading it aloud once before you record.** If your first run is over 4:50, drop the Trend 3 section (marked ✂️) — that removes ~40 words and about 18 seconds without breaking the argument.
+**Do this before recording:** read the full script aloud once with a timer. If you land over 4:40, cut slide 5 and re-run. Don't try to talk faster — rushing is the single most audible sign of nerves.
 
-Don't rush to fit more in. Finishing 20 seconds early reads as controlled; going 10 seconds over reads as careless.
+Every slide is now accounted for. Slide 8 is deliberately skipped (marked ⏭️) because the live demo already shows its chart.
 
 ---
 
@@ -73,19 +72,19 @@ Cues in `[brackets]` are actions, not words to say. Everything else is spoken.
 
 ---
 
-### `[0:18–0:50]` — The concept · **Slide 2**
+### `[0:18–0:48]` — The concept · **Slide 2**
 
-> About 80% of an electronic health record is free text — notes, letters, reports — and none of it is queryable.
+> About 80% of a medical record is free text — notes, letters, reports — and none of it is queryable.
 >
 > Five layers of technology exist to fix that — from OCR at the front door, digitizing faxes and scans, through to multimodal models that read text and images together.
 >
-> The field moved through four eras to get here, each solving the previous bottleneck. Today's is different. It isn't that models can't do the work — it's that we can't tell whether they're doing it correctly.
+> The field moved through four eras to get here. Today's problem is different: it isn't that models can't do the work — it's that we can't tell whether they're doing it right.
 
 *Delivery: gesture across the row of boxes on "five layers." Land hard on the last sentence — it's the thesis.*
 
 ---
 
-### `[0:50–1:12]` — Trend 1 · **Slide 3**
+### `[0:48–1:10]` — Trend 1 · **Slide 3**
 
 > Here's the evidence. A 2026 study called BRIDGE tested 95 language models on 87 tasks built from real clinical data.
 >
@@ -97,7 +96,7 @@ Cues in `[brackets]` are actions, not words to say. Everything else is spoken.
 
 ---
 
-### `[1:12–1:38]` — Trend 2 · **Slide 4**
+### `[1:10–1:35]` — Trend 2 · **Slide 4**
 
 > Second finding, and this one's strategic. Nature Medicine put two purpose-built clinical AI products against three general-purpose chatbots, with twelve doctors reviewing blind.
 >
@@ -107,13 +106,13 @@ Cues in `[brackets]` are actions, not words to say. Everything else is spoken.
 
 ---
 
-### `[1:38–1:52]` — Trend 3 · **Slide 5** · ✂️ *cut this section entirely if you're running long*
+### `[1:35–1:52]` — Trend 3 · **Slide 5** · ✂️ *cut this section entirely if you're running long*
 
-> Third — look at what's deployed. AI scribes have randomized-trial evidence. Autonomous diagnosis has benchmarks and little else. The difference is structure: scribes have a narrow task and a clinician checking every output.
+> Third — where does this actually work today? AI that listens to a visit and drafts the doctor's note is proven in real hospital trials. AI that diagnoses on its own is not. The difference is that a doctor reads and signs every note before it counts.
 
 ---
 
-### `[1:56–2:24]` — Setting up the demo · **Slide 7**
+### `[1:52–2:20]` — Setting up the demo · **Slide 7**
 
 > So I built something with that shape — a risk-adjustment coding assistant.
 >
@@ -125,13 +124,13 @@ Cues in `[brackets]` are actions, not words to say. Everything else is spoken.
 
 ---
 
-### `[2:24–3:50]` — **LIVE DEMO** · `[⌘-Tab to the browser]`
+### `[2:20–3:45]` — **LIVE DEMO** · `[⌘-Tab to the browser]`
 
 > `[Note 1 already selected]`
 >
 > On the left I pick a chart — a diabetes and kidney-disease patient.
 >
-> Two pipelines ran on it. The first is the old approach — pattern matching with negation detection, the way this was done in the nineties. The second is Claude, which also judges MEAT.
+> Two pipelines ran on it. The first is the old approach — pattern matching, the way this was done in the nineties. The second is Claude, which also judges MEAT.
 >
 > `[point at the three metrics]`
 >
@@ -161,23 +160,35 @@ Cues in `[brackets]` are actions, not words to say. Everything else is spoken.
 
 ---
 
-### `[3:50–4:25]` — Recommendations · `[⌘-Tab to PowerPoint]` · **Slide 9**
+### `[3:45–3:57]` — Opportunities and threats · `[⌘-Tab to PowerPoint]` · **Slide 6**
 
-> That leads to three recommendations.
->
-> One — build this. A documentation-integrity service that flags unsupported codes before submission and surfaces gaps where notes are too thin. It serves payment accuracy and audit defensibility at once.
->
-> Two — an evaluation harness that tests models on real Cotiviti work, not medical exams. Cheapest of the three, and it has to come first: without it you can't tell whether the first one works.
->
-> Three — a two-tier architecture. Small fine-tuned models on your own infrastructure for high-volume patient data, frontier models for open-ended reasoning. That controls privacy exposure and cost together.
+> That sits inside a bigger picture. Cotiviti's opportunity is the data and coding expertise it already owns. The threat is that everyone now has the same AI — so the AI itself can't be the advantage.
+
+*Delivery: don't read the boxes. Say those two sentences and move on — the slide is there for anyone who pauses the video.*
 
 ---
 
-### `[4:25–4:40]` — Close · **Slide 10** · **look back at the camera**
+### `[3:57–4:24]` — Recommendations · **Slide 9**
+
+> That leads to three recommendations.
+>
+> One — build this. A service that flags unsupported codes before submission and surfaces gaps where notes are too thin. It serves payment accuracy and audit defence at once.
+>
+> Two — an evaluation harness that tests models on real Cotiviti work, not medical exams. Cheapest of the three, and it has to come first: without it you can't tell whether the first one works.
+>
+> Three — a two-tier architecture. Small models on your own infrastructure for high-volume patient data, frontier models for open-ended reasoning. That controls privacy and cost together.
+
+---
+
+> ⏭️ **Skip slide 8.** It shows the same 42% chart your live demo just produced — showing it twice wastes 25 seconds. Click straight past it from 7 to 9.
+
+---
+
+### `[4:24–4:38]` — Close · **Slide 10** · **look back at the camera**
 
 > The through-line: models are no longer the differentiator, and benchmarks don't predict real performance.
 >
-> Both favor a company that already has the data, the coding expertise, and the payer relationships. Cotiviti's advantage is grounding and evaluating models — not building them.
+> Both favor a company that already has the data and the coding expertise. Cotiviti's advantage is grounding and evaluating models — not building them.
 >
 > Thank you.
 
