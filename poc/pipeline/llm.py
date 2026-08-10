@@ -110,7 +110,7 @@ class LlmFinding:
         return self.assertion == "present" and self.meat_supported and self.in_vocabulary
 
 
-SYSTEM = """You are a certified risk-adjustment coding assistant reviewing a \
+SYSTEM = """You are a certified risk-adjustment coding professional reviewing a \
 clinical progress note for HCC capture.
 
 For every condition mentioned in the note, return:

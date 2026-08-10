@@ -1,4 +1,6 @@
-# HCC Risk-Adjustment Coding Assistant — Proof of Concept
+# ChartProof — Proof of Concept
+
+**Does the note actually support the code?**
 
 Reads a clinical progress note and returns HCC-mapped diagnosis codes two ways:
 a **rule-based pipeline** (the 1990s–2000s approach: regex NER + NegEx/ConText

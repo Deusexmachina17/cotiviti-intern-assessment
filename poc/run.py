@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """
-CLI runner -- HCC Risk-Adjustment Coding Assistant.
+ChartProof -- CLI runner.
+
+Does the note actually support the code?
 
     python poc/run.py                    # all notes, offline fixtures
     python poc/run.py --note note_02.txt # one note
@@ -69,7 +71,8 @@ def render(name: str, cmp: compare.Comparison) -> None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="HCC risk-adjustment coding assistant (POC)")
+    ap = argparse.ArgumentParser(
+        description="ChartProof — does the note actually support the code? (POC)")
     ap.add_argument("--note", help="single note filename, e.g. note_02.txt")
     ap.add_argument("--live", action="store_true", help="call the Claude API instead of using fixtures")
     args = ap.parse_args()

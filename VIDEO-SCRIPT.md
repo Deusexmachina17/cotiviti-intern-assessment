@@ -114,7 +114,7 @@ Cues in `[brackets]` are actions, not words to say. Everything else is spoken.
 
 ### `[1:52–2:20]` — Setting up the demo · **Slide 7**
 
-> So I built something with that shape — a risk-adjustment coding assistant.
+> So I built something with that shape. It's called ChartProof, and it asks one question of every diagnosis: does the note actually prove it?
 >
 > Quick vocabulary. A patient's diagnoses map to HCC categories, which drive a RAF score, which drives payment. And a diagnosis only counts if the note shows the doctor acted on it — monitored, evaluated, assessed, or treated it. Coders call that MEAT.
 >

@@ -280,7 +280,7 @@ bullets(s, Inches(7.0), Inches(2.4), Inches(5.4), [
 
 # ══════════════════════════════════════════════ 7  POC ARCHITECTURE
 s = slide()
-header(s, "HCC Risk-Adjustment Coding Assistant", "Proof of concept · what I built")
+header(s, "ChartProof", "Proof of concept · what I built")
 text(s, Inches(0.7), Inches(1.5), Inches(12), Inches(0.4),
      [("Same synthetic note, two pipelines, one crosswalk — then measure the gap between them.",
        15, False, GREY)])

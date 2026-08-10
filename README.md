@@ -33,7 +33,9 @@ Together these relocate durable advantage away from models and toward **groundin
 
 ## The proof of concept
 
-**HCC Risk-Adjustment Coding Assistant** — reads a clinical note and produces HCC-mapped diagnosis codes two ways, then measures the gap.
+**ChartProof** — *does the note actually support the code?*
+
+Reads a clinical note and produces HCC-mapped diagnosis codes two ways, then measures the gap.
 
 ![POC result](docs/poc-result.png)
 

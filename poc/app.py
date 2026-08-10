@@ -1,5 +1,5 @@
 """
-HCC Risk-Adjustment Coding Assistant -- Streamlit demo UI.
+ChartProof -- Streamlit demo UI.
 
     streamlit run poc/app.py
 
@@ -20,9 +20,10 @@ from pipeline import compare  # noqa: E402
 
 NOTES = Path(__file__).resolve().parent / "data" / "notes"
 
-st.set_page_config(page_title="HCC Coding Assistant", page_icon="🩺", layout="wide")
+st.set_page_config(page_title="ChartProof", page_icon="🩺", layout="wide")
 
-st.title("🩺 HCC Risk-Adjustment Coding Assistant")
+st.title("🩺 ChartProof")
+st.markdown("#### Does the note actually support the code?")
 st.caption(
     "Proof of concept — Cotiviti intern assessment. Compares a 1990s-era rule pipeline "
     "(NegEx/ConText) against an LLM that also applies MEAT documentation criteria. "
