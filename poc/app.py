@@ -43,8 +43,9 @@ with st.sidebar:
     st.divider()
     st.markdown(
         "**Pipeline**\n\n"
-        "1. Rule engine — regex NER + NegEx/ConText assertion\n"
-        "2. LLM — Claude extracts codes, evidence spans, and MEAT\n"
+        "1. **Rule pipeline** — regex NER + NegEx/ConText assertion\n"
+        "2. **LLM + MEAT pipeline** — a language model (Claude) extracts codes, "
+        "evidence spans, and MEAT judgements\n"
         "3. Crosswalk — ICD-10 → CMS-HCC → RAF\n\n"
         "**Codeable** requires all three: asserted present, MEAT-supported, "
         "and a real code in the vocabulary."
@@ -65,8 +66,8 @@ st.info(f"LLM result source: {badge.get(cmp.provenance, cmp.provenance)}")
 
 # ---------------------------------------------------------------- scores
 c1, c2, c3 = st.columns(3)
-c1.metric("Rule-based RAF", f"{cmp.rule_raf:.3f}")
-c2.metric("LLM + MEAT RAF", f"{cmp.llm_raf:.3f}")
+c1.metric("Rule pipeline RAF", f"{cmp.rule_raf:.3f}")
+c2.metric("LLM + MEAT pipeline RAF", f"{cmp.llm_raf:.3f}")
 c3.metric(
     "Unsupported RAF",
     f"{cmp.raf_delta:+.3f}",

@@ -1,15 +1,15 @@
 # Video Script — 5-Minute Assessment Walkthrough
 
-**Hard limit: 5:00.** The full script is **745 spoken words** — about **4:58** at a normal 150 words-per-minute pace. That is too tight to record safely.
+**Hard limit: 5:00.** The full script is **745 spoken words** — about **4:58** at a normal 150 words-per-minute pace.
 
-**Cut the Trend 3 section (slide 5, marked ✂️).** It is written to be removed whole:
+**Cut the Trend 3 section (slide 5, marked ✂️)** for comfortable margin. It is written to be removed whole:
 
 | Version | Words | Runtime @150 wpm |
 |---|---|---|
-| Full script, all slides | 745 | 4:58 — don't risk it |
+| Full script, all slides | 745 | 4:58 — tight |
 | **Without slide 5 (recommended)** | **698** | **4:39 ✅** |
 
-**Before recording:** read it aloud once with a timer. Don't try to talk faster to fit the full version — rushing is the single most audible sign of nerves, and delivery is what's graded.
+**Before recording:** read it aloud once with a timer. Don't talk faster to fit the full version — rushing is the single most audible sign of nerves, and delivery is what's graded.
 
 Every slide is accounted for. Slide 8 is deliberately skipped (marked ⏭️) because the live demo already shows its chart.
 
@@ -130,7 +130,9 @@ Cues in `[brackets]` are actions, not words to say. Everything else is spoken.
 >
 > On the left I pick a chart — a diabetes and kidney-disease patient.
 >
-> Two pipelines ran on it. The first is the old approach — pattern matching, the way this was done in the nineties. The second is Claude, reading the note properly and judging MEAT. These are its actual outputs.
+> Two pipelines ran on it. The first is the old approach — pattern matching, the way this was done in the nineties. The second sends the note to a language model — I used Claude — which reads it and judges MEAT.
+>
+> `[point at the green badge — it reads "real claude-opus-5 output"]`
 >
 > `[point at the three metrics]`
 >
@@ -138,7 +140,7 @@ Cues in `[brackets]` are actions, not words to say. Everything else is spoken.
 >
 > `[scroll to the comparison table]`
 >
-> Red rows are the disagreements. Type 2 diabetes — the rules caught it, but it's the patient's *mother's* diabetes. Rheumatoid arthritis — the patient genuinely has it, but the note records no exam and no medication change this visit. No MEAT, so it isn't codeable this year.
+> Red rows are the disagreements. Type 2 diabetes — the rules caught it, but it's the patient's *mother's*. Rheumatoid arthritis — the patient genuinely has it, but the note records no exam and no medication change this visit. No MEAT, so it isn't codeable this year.
 >
 > `[expand one Evidence panel]`
 >
@@ -162,7 +164,7 @@ Cues in `[brackets]` are actions, not words to say. Everything else is spoken.
 
 ### `[3:45–3:57]` — Opportunities and threats · `[⌘-Tab to PowerPoint]` · **Slide 6**
 
-> That sits inside a bigger picture. Cotiviti's opportunity is the data and coding expertise it already owns. The threat is that everyone now has the same AI — so the AI itself can't be the advantage.
+> That sits inside a bigger picture. Cotiviti's opportunity is the data and coding expertise it already owns. The threat is that everyone now has the same AI — so the AI can't be the advantage.
 
 *Delivery: don't read the boxes. Say those two sentences and move on — the slide is there for anyone who pauses the video.*
 
@@ -174,7 +176,7 @@ Cues in `[brackets]` are actions, not words to say. Everything else is spoken.
 >
 > One — build this. A service that flags unsupported codes before submission and surfaces gaps where notes are too thin. It serves payment accuracy and audit defence at once.
 >
-> Two — an evaluation harness that tests models on real Cotiviti work, not medical exams. Cheapest of the three, and it has to come first: without it you can't tell whether the first one works.
+> Two — an evaluation harness that tests models on real Cotiviti work, not medical exams. Cheapest of the three, and it comes first: without it you can't tell whether the first one works.
 >
 > Three — a two-tier architecture. Small models on your own infrastructure for high-volume patient data, frontier models for open-ended reasoning. That controls privacy and cost together.
 

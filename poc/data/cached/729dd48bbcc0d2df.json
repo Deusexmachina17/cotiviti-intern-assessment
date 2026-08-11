@@ -9,7 +9,7 @@
       "meat_evaluate": true,
       "meat_assess": true,
       "meat_treat": true,
-      "reasoning": "A1c reviewed and worsening, plan documented with semaglutide started and recheck scheduled."
+      "reasoning": "Diabetic nephropathy documented with A1c trend evaluated, plan discussed, and semaglutide started."
     },
     {
       "icd10": "N18.4",
@@ -20,7 +20,7 @@
       "meat_evaluate": true,
       "meat_assess": true,
       "meat_treat": true,
-      "reasoning": "eGFR trend evaluated, losartan continued, nephrology referral and dietary counseling documented."
+      "reasoning": "eGFR trend monitored/evaluated, nephrology referral and losartan continued as treatment."
     },
     {
       "icd10": "I10",
@@ -31,7 +31,7 @@
       "meat_evaluate": false,
       "meat_assess": false,
       "meat_treat": true,
-      "reasoning": "BP recorded at 138/82 and losartan continued, though no separate assessment of hypertension in the plan."
+      "reasoning": "BP recorded at 138/82 and losartan continued, though HTN is not separately assessed in the plan."
     },
     {
       "icd10": "M06.9",
@@ -42,7 +42,7 @@
       "meat_evaluate": false,
       "meat_assess": false,
       "meat_treat": false,
-      "reasoning": "Explicitly documented as history only with no evaluation, monitoring, or treatment this visit."
+      "reasoning": "Explicitly documented as history only with no monitoring, evaluation, assessment, or treatment this visit."
     },
     {
       "icd10": "E78.5",
@@ -53,7 +53,7 @@
       "meat_evaluate": false,
       "meat_assess": false,
       "meat_treat": false,
-      "reasoning": "Appears only in past medical history with no lipid results, discussion, or therapy this encounter."
+      "reasoning": "Appears only in past medical history with no lipid results, discussion, or therapy documented."
     },
     {
       "icd10": "J18.9",
@@ -64,7 +64,7 @@
       "meat_evaluate": true,
       "meat_assess": true,
       "meat_treat": false,
-      "reasoning": "Explicitly ruled out by imaging, so not codeable as present though it was evaluated."
+      "reasoning": "Explicitly ruled out by imaging; negated and not reportable as a diagnosis."
     },
     {
       "icd10": "F32.9",
@@ -75,7 +75,7 @@
       "meat_evaluate": true,
       "meat_assess": true,
       "meat_treat": false,
-      "reasoning": "Screening only with a negative PHQ-9; no depressive disorder asserted."
+      "reasoning": "Screening only with negative PHQ-9, so no depressive disorder is asserted."
     },
     {
       "icd10": "I50.9",
@@ -86,16 +86,15 @@
       "meat_evaluate": false,
       "meat_assess": false,
       "meat_treat": false,
-      "reasoning": "Mentioned only as conditional return precaution, not as a diagnosed condition."
+      "reasoning": "Mentioned only as conditional return precautions, not a current diagnosis."
     }
   ],
   "documentation_gaps": [
-    "Rheumatoid arthritis: present in history but no MEAT this visit -- clinician would need to document joint exam findings, disease activity, DMARD/medication management, or labs to support coding.",
-    "Hyperlipidemia: listed in PMH only -- needs lipid panel results, statin or other therapy documentation, or an assessment/plan statement.",
-    "Essential hypertension: BP recorded and losartan continued but attribution of losartan to hypertension is implicit -- an explicit assessment line (e.g., 'HTN controlled on losartan') would firmly support the code.",
-    "Type 2 diabetes nephropathy linkage is stated in the assessment; supporting albuminuria/urine protein results would further substantiate the E11.21 causal relationship.",
-    "Diabetic neuropathy was not diagnosed (foot exam showed intact protective sensation); if neuropathy exists, document sensory findings or symptoms explicitly.",
-    "Congestive heart failure mentioned only as a hypothetical return precaution -- if the patient has a confirmed heart failure diagnosis, document type (systolic/diastolic), chronicity, and current management."
+    "Rheumatoid arthritis: present in history but explicitly no MEAT this visit; clinician would need to document joint exam findings, disease activity, DMARD/medication management, or labs to support coding.",
+    "Hyperlipidemia: listed in past medical history only; needs lipid panel results, statin or other therapy, or an assessment/plan statement to support coding.",
+    "Essential hypertension: BP measured and losartan continued, but no explicit assessment or plan for hypertension; add a statement of control status and management to strengthen support.",
+    "Type 2 diabetes with nephropathy: documentation links diabetes and CKD stage 4 as nephropathy \u2014 consider explicitly stating albuminuria/proteinuria evidence to substantiate the nephropathy linkage.",
+    "Family history of type 2 diabetes in mother and maternal grandmother is documented but no family-history code exists in the supplied vocabulary."
   ],
   "_provenance": "live-api",
   "_model": "claude-opus-5"
