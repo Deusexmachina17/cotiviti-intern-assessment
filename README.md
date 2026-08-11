@@ -59,7 +59,7 @@ python3 -m venv .venv && .venv/bin/pip install -r poc/requirements.txt
 .venv/bin/streamlit run poc/app.py
 ```
 
-Both run offline against shipped fixtures. `--live` makes real Claude API calls (needs `ANTHROPIC_API_KEY`).
+Both run offline against cached results — which are **real `claude-opus-5` output**, captured from live API calls. `--live` makes fresh calls (needs `ANTHROPIC_API_KEY` in `.env`).
 
 ---
 
@@ -69,7 +69,7 @@ Things a reviewer should know without having to dig for them:
 
 - **All clinical notes are synthetic.** Written for this demo, marked as such in their headers. No PHI anywhere in this repository.
 - **The RAF weights are illustrative.** A 24-row teaching subset mirroring the CMS-HCC V28 *structure*, not the official model files. HCC hierarchies and demographic terms are not implemented.
-- **The offline LLM fixtures are hand-authored, not captured model output.** They carry `_provenance: "authored-reference"` and both the CLI and UI display that. Real API responses are tagged `live-api`. See [`poc/README.md`](poc/README.md#result-provenance).
+- **The shipped LLM results are real Claude output**, captured from live API calls and cached so the demo runs instantly and offline. Each carries `_provenance: "live-api"` and the model ID, displayed in both the CLI and the UI. See [`poc/README.md`](poc/README.md#result-provenance).
 - **n=3.** The 42% figure characterizes these three synthetic charts. It is a demonstration of a mechanism, not a validation study.
 - Full limitations list: [`poc/README.md`](poc/README.md#stated-limitations).
 

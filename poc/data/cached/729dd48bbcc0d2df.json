@@ -9,7 +9,7 @@
       "meat_evaluate": true,
       "meat_assess": true,
       "meat_treat": true,
-      "reasoning": "Nephropathy is documented explicitly, raising this above uncomplicated E11.9; A1c trended, labs reviewed, and semaglutide started gives full MEAT."
+      "reasoning": "A1c reviewed and worsening, plan documented with semaglutide started and recheck scheduled."
     },
     {
       "icd10": "N18.4",
@@ -20,29 +20,29 @@
       "meat_evaluate": true,
       "meat_assess": true,
       "meat_treat": true,
-      "reasoning": "Stage documented with supporting eGFR, losartan continued and nephrology referral placed."
+      "reasoning": "eGFR trend evaluated, losartan continued, nephrology referral and dietary counseling documented."
+    },
+    {
+      "icd10": "I10",
+      "label": "Essential hypertension",
+      "evidence": "Essential hypertension",
+      "assertion": "present",
+      "meat_monitor": true,
+      "meat_evaluate": false,
+      "meat_assess": false,
+      "meat_treat": true,
+      "reasoning": "BP recorded at 138/82 and losartan continued, though no separate assessment of hypertension in the plan."
     },
     {
       "icd10": "M06.9",
       "label": "Rheumatoid arthritis, unspecified",
-      "evidence": "Rheumatoid arthritis -- listed in history, no active complaints raised today and no exam or medication changes made this visit.",
+      "evidence": "Rheumatoid arthritis -- listed in history, no active complaints raised today\n   and no exam or medication changes made this visit.",
       "assertion": "present",
       "meat_monitor": false,
       "meat_evaluate": false,
       "meat_assess": false,
       "meat_treat": false,
-      "reasoning": "Patient has RA, but the note explicitly documents no evaluation, assessment, or treatment this encounter -- no MEAT support, so not codeable for the reporting year."
-    },
-    {
-      "icd10": "I10",
-      "label": "Essential hypertension",
-      "evidence": "BP 138/82. Weight stable.",
-      "assertion": "present",
-      "meat_monitor": true,
-      "meat_evaluate": true,
-      "meat_assess": false,
-      "meat_treat": false,
-      "reasoning": "BP monitored and losartan continued, but hypertension carries no HCC."
+      "reasoning": "Explicitly documented as history only with no evaluation, monitoring, or treatment this visit."
     },
     {
       "icd10": "E78.5",
@@ -53,7 +53,7 @@
       "meat_evaluate": false,
       "meat_assess": false,
       "meat_treat": false,
-      "reasoning": "Problem-list mention only, no action documented; also carries no HCC."
+      "reasoning": "Appears only in past medical history with no lipid results, discussion, or therapy this encounter."
     },
     {
       "icd10": "J18.9",
@@ -61,32 +61,21 @@
       "evidence": "Pneumonia -- ruled out on chest imaging obtained last week for cough.",
       "assertion": "negated",
       "meat_monitor": false,
-      "meat_evaluate": false,
-      "meat_assess": false,
+      "meat_evaluate": true,
+      "meat_assess": true,
       "meat_treat": false,
-      "reasoning": "Explicitly ruled out by imaging."
-    },
-    {
-      "icd10": "E11.9",
-      "label": "Type 2 diabetes mellitus",
-      "evidence": "Family history of type 2 diabetes in mother and maternal grandmother.",
-      "assertion": "family_history",
-      "meat_monitor": false,
-      "meat_evaluate": false,
-      "meat_assess": false,
-      "meat_treat": false,
-      "reasoning": "Attributed to relatives, not the patient."
+      "reasoning": "Explicitly ruled out by imaging, so not codeable as present though it was evaluated."
     },
     {
       "icd10": "F32.9",
       "label": "Major depressive disorder, unspecified",
-      "evidence": "discussed screening for major depressive disorder, PHQ-9 negative",
-      "assertion": "hypothetical",
+      "evidence": "discussed screening for major depressive disorder,\n   PHQ-9 negative",
+      "assertion": "negated",
       "meat_monitor": false,
-      "meat_evaluate": false,
-      "meat_assess": false,
+      "meat_evaluate": true,
+      "meat_assess": true,
       "meat_treat": false,
-      "reasoning": "Screening discussion with a negative PHQ-9; no diagnosis asserted."
+      "reasoning": "Screening only with a negative PHQ-9; no depressive disorder asserted."
     },
     {
       "icd10": "I50.9",
@@ -97,14 +86,17 @@
       "meat_evaluate": false,
       "meat_assess": false,
       "meat_treat": false,
-      "reasoning": "Conditional return precaution, not a current diagnosis."
+      "reasoning": "Mentioned only as conditional return precaution, not as a diagnosed condition."
     }
   ],
   "documentation_gaps": [
-    "Rheumatoid arthritis (M06.9 -> HCC40) is on the problem list but the note documents no monitoring, evaluation, assessment, or treatment this visit. Adding a brief assessment and plan -- disease activity, medication continuation -- would support capture.",
-    "Hyperlipidemia is listed without any documented action; if statin therapy is being continued, state it."
+    "Rheumatoid arthritis: present in history but no MEAT this visit -- clinician would need to document joint exam findings, disease activity, DMARD/medication management, or labs to support coding.",
+    "Hyperlipidemia: listed in PMH only -- needs lipid panel results, statin or other therapy documentation, or an assessment/plan statement.",
+    "Essential hypertension: BP recorded and losartan continued but attribution of losartan to hypertension is implicit -- an explicit assessment line (e.g., 'HTN controlled on losartan') would firmly support the code.",
+    "Type 2 diabetes nephropathy linkage is stated in the assessment; supporting albuminuria/urine protein results would further substantiate the E11.21 causal relationship.",
+    "Diabetic neuropathy was not diagnosed (foot exam showed intact protective sensation); if neuropathy exists, document sensory findings or symptoms explicitly.",
+    "Congestive heart failure mentioned only as a hypothetical return precaution -- if the patient has a confirmed heart failure diagnosis, document type (systolic/diastolic), chronicity, and current management."
   ],
-  "_provenance": "authored-reference",
-  "_model": "claude-opus-5",
-  "_note": "Hand-authored fixture matching the Extraction schema so the demo runs offline. NOT captured model output. Run with --live to replace."
+  "_provenance": "live-api",
+  "_model": "claude-opus-5"
 }

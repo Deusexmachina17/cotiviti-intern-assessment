@@ -59,8 +59,8 @@ except Exception as exc:  # noqa: BLE001
     st.info("If you enabled the live API toggle, check that ANTHROPIC_API_KEY is set.")
     st.stop()
 
-badge = {"live-api": "🟢 live Claude API call",
-         "authored-reference": "🟡 offline reference fixture (hand-authored, not model output)"}
+badge = {"live-api": "🟢 real claude-opus-5 output",
+         "authored-reference": "🟡 hand-authored reference fixture (not model output)"}
 st.info(f"LLM result source: {badge.get(cmp.provenance, cmp.provenance)}")
 
 # ---------------------------------------------------------------- scores

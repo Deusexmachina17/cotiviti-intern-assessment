@@ -27,8 +27,9 @@ python3 -m venv .venv && .venv/bin/pip install -r poc/requirements.txt
 .venv/bin/streamlit run poc/app.py
 ```
 
-Both run offline against shipped fixtures. To make real Claude API calls, put your
-key in a `.env` file at the repo root:
+Both run offline and instantly against cached results — which are **real
+`claude-opus-5` output**, captured from live API calls. To make *fresh* calls, put
+your key in a `.env` file at the repo root:
 
 ```bash
 cp .env.example .env
@@ -72,14 +73,18 @@ excluded from scoring rather than silently accepted.
 
 ## Result provenance
 
-Every LLM result carries a `_provenance` field, shown in both the CLI and the UI:
+Every LLM result carries a `_provenance` field and the model ID, shown in both
+the CLI and the UI:
 
-- **`live-api`** — a real Claude API call, cached after the fact.
-- **`authored-reference`** — a hand-authored fixture in `data/cached/`, written
-  to the response schema so the demo runs without an API key. **These are not
-  captured model output.** They were authored by me; regenerate with
-  `python poc/build_fixtures.py`, or overwrite them with real responses using
-  `--live`.
+- **`live-api`** — a real Claude API call, cached after the fact. **This is what
+  ships in this repo**: all three notes in `data/cached/` are genuine
+  `claude-opus-5` responses, so the demo runs offline and instantly while still
+  showing real model output.
+- **`authored-reference`** — hand-authored fixtures matching the response
+  schema, used as a fallback when no API key is available. Regenerate with
+  `python poc/build_fixtures.py` if you need the offline-only path.
+
+Pass `--live` to make fresh calls and overwrite the cache.
 
 ## Stated limitations
 

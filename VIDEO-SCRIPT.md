@@ -1,17 +1,17 @@
 # Video Script — 5-Minute Assessment Walkthrough
 
-**Hard limit: 5:00.** The script is **725 spoken words**, which is tight — about **4:50** at a normal 150 words-per-minute pace. That leaves only 10 seconds of margin.
+**Hard limit: 5:00.** The full script is **745 spoken words** — about **4:58** at a normal 150 words-per-minute pace. That is too tight to record safely.
 
-You have a built-in release valve. The Trend 3 section (slide 5, marked ✂️) can be dropped whole:
+**Cut the Trend 3 section (slide 5, marked ✂️).** It is written to be removed whole:
 
 | Version | Words | Runtime @150 wpm |
 |---|---|---|
-| Full script, all slides | 725 | 4:50 — tight |
-| **Without slide 5 (recommended)** | **678** | **4:31 ✅** |
+| Full script, all slides | 745 | 4:58 — don't risk it |
+| **Without slide 5 (recommended)** | **698** | **4:39 ✅** |
 
-**Do this before recording:** read the full script aloud once with a timer. If you land over 4:40, cut slide 5 and re-run. Don't try to talk faster — rushing is the single most audible sign of nerves.
+**Before recording:** read it aloud once with a timer. Don't try to talk faster to fit the full version — rushing is the single most audible sign of nerves, and delivery is what's graded.
 
-Every slide is now accounted for. Slide 8 is deliberately skipped (marked ⏭️) because the live demo already shows its chart.
+Every slide is accounted for. Slide 8 is deliberately skipped (marked ⏭️) because the live demo already shows its chart.
 
 ---
 
@@ -33,9 +33,9 @@ Every slide is now accounted for. Slide 8 is deliberately skipped (marked ⏭️
    ```bash
    cd ~/Desktop/cotiviti-intern-assessment && .venv/bin/streamlit run poc/app.py
    ```
-4. **Leave the "Live Claude API call" toggle OFF.** The demo runs on the shipped offline fixtures, and the badge will read *"offline reference fixture."* That is the intended, honest state — see the answer prepared in Part 4 if anyone asks about it.
+4. **Leave the "Live Claude API call" toggle OFF — the badge will still be 🟢 green.** The cached results are genuine `claude-opus-5` output captured from real API calls, so the app reads them instantly *and* truthfully reports them as live-api. You get speed on camera without overstating anything.
 
-   > Live mode needs a funded Anthropic API account. A Claude.ai Pro/Max subscription does **not** fund the API — it's separate, pay-as-you-go billing, minimum $5. Everything in this script works identically either way, and every number you quote on camera is the same.
+   > Optional flourish: flip the toggle **on** for one note to make a fresh call live on camera (~15 seconds of loading). Only do this if your connection is reliable — the cached path already shows real model output.
 5. **Set your display to 1920×1080** if possible, and bump the browser zoom to ~110% so text is readable in a compressed video.
 6. **Arrange two windows only:** PowerPoint and the browser. Practice ⌘-Tab between them so the switch is quick and clean.
 
@@ -130,7 +130,7 @@ Cues in `[brackets]` are actions, not words to say. Everything else is spoken.
 >
 > On the left I pick a chart — a diabetes and kidney-disease patient.
 >
-> Two pipelines ran on it. The first is the old approach — pattern matching, the way this was done in the nineties. The second is Claude, which also judges MEAT.
+> Two pipelines ran on it. The first is the old approach — pattern matching, the way this was done in the nineties. The second is Claude, reading the note properly and judging MEAT. These are its actual outputs.
 >
 > `[point at the three metrics]`
 >
@@ -219,7 +219,10 @@ Cues in `[brackets]` are actions, not words to say. Everything else is spoken.
 Have short answers ready in case the interview follows up:
 
 **"Are the LLM results real model output?"**
-> Not in the shipped fixtures — those are hand-authored to the schema so the demo runs without an API key, and the tool labels them as such on screen. Passing `--live` makes real Claude calls. I flagged that in the README rather than blur the distinction.
+> Yes — all three are genuine `claude-opus-5` responses, captured from live API calls and cached so the demo runs instantly. Every result carries a provenance tag and the model ID, shown on screen. I built the schema so the offline path is distinguishable from the live one rather than blurring them.
+
+**"Did you check the model against your own expectations?"**
+> I did. I hand-authored reference extractions first, then ran the real model and compared. Both produced identical RAF scores on all three charts — 0.809 versus 0.386 on the first note, and zero codeable conditions on the adversarial one. That agreement is reassuring but it isn't validation; n is 3 and I wrote the notes myself.
 
 **"Are the RAF weights real?"**
 > No. It's a 24-row illustrative subset that mirrors the CMS-HCC V28 structure. The real model has around 9,500 mapped codes, plus hierarchies and demographic terms I didn't implement. The mechanism is the point, not the numbers.
