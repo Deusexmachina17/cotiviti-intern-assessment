@@ -309,7 +309,7 @@ text(s, Inches(1.05), Inches(4.28), Inches(11.3), Inches(0.85),
      [[("A code is codeable only if all three hold:", 16, True, WHITE),
        ("  asserted present  ·  MEAT-supported  ·  a real code in the vocabulary",
         16, False, RGBColor(0xD8, 0xE4, 0xF0))],
-      [("The rule engine can only ever check the first. That is the whole story.",
+      [("The rule pipeline can only ever check the first. That is the whole story.",
         13.5, False, RGBColor(0x9F, 0xB4, 0xCC))]], spacing=1.05)
 
 bullets(s, Inches(0.7), Inches(5.5), Inches(12), [

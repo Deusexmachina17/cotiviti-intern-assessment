@@ -136,7 +136,7 @@ Cues in `[brackets]` are actions, not words to say. Everything else is spoken.
 >
 > `[point at the three metrics]`
 >
-> The rule engine says this chart supports a RAF of 0.809. The model says 0.386. That gap is codes the rules would submit that the note doesn't support.
+> The rule pipeline says this chart supports a RAF of 0.809. The model says 0.386. That gap is codes the rules would submit that the note doesn't support.
 >
 > `[scroll to the comparison table]`
 >
@@ -154,9 +154,9 @@ Cues in `[brackets]` are actions, not words to say. Everything else is spoken.
 >
 > Now the hard case — an emergency-department note where nearly everything is ruled out or belongs to a relative. The correct answer is zero.
 >
-> The model returns zero. The rule engine still submits 0.384 — a heart attack that was ruled out, and the *father's* coronary disease.
+> The model returns zero. The rule pipeline still submits 0.384 — a heart attack that was ruled out, and the *father's* coronary disease.
 >
-> Across three charts, 42 percent of what the rule engine submits isn't supported.
+> Across three charts, 42 percent of what the rule pipeline submits isn't supported.
 
 *Delivery: move the mouse slowly and deliberately — fast cursor movement is disorienting on video. Pause a full second after each scroll so the viewer's eye catches up.*
 

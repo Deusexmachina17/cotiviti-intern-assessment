@@ -78,7 +78,7 @@ c3.metric(
 risk = cmp.bucket("rules-only")
 if risk:
     st.error(
-        f"**{len(risk)} code(s) the rule engine would submit are not supported by the note.** "
+        f"**{len(risk)} code(s) the rule pipeline would submit are not supported by the note.** "
         f"That is {cmp.raf_delta:.3f} RAF that would be recovered on audit."
     )
 else:

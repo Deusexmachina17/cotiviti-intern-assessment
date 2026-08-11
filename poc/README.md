@@ -9,7 +9,7 @@ and applying MEAT documentation criteria). It then scores both against an
 ICD-10 → CMS-HCC crosswalk and shows the RAF gap between them.
 
 The gap is the point. On the three synthetic charts shipped here, **42% of the
-RAF the rule engine would submit is not supported by the notes** — negated
+RAF the rule pipeline would submit is not supported by the notes** — negated
 findings, family history, and problem-list entries with no documented clinical
 action.
 
@@ -54,7 +54,7 @@ environment variable also works and takes precedence over the file.
 | 4. Compare | `pipeline/compare.py` | Joins both pipelines by code and buckets each into rules-only / llm-only / both / neither. |
 
 A code is **codeable** only if all three hold: asserted present, MEAT-supported,
-and present in the crosswalk vocabulary. The rule engine can only ever check the
+and present in the crosswalk vocabulary. The rule pipeline can only ever check the
 first — which is exactly why it over-captures.
 
 ### MEAT
@@ -62,7 +62,7 @@ first — which is exactly why it over-captures.
 The documentation standard CMS auditors apply. A condition must be **M**onitored,
 **E**valuated, **A**ssessed, or **T**reated in the encounter to be codeable for
 the year. "Rheumatoid arthritis" sitting in a problem list with no action
-documented is real, and is not codeable. No rule engine can judge this; it
+documented is real, and is not codeable. No rule pipeline can judge this; it
 requires reading the note.
 
 ### Grounding against hallucination
@@ -100,7 +100,7 @@ This is a hackathon POC. It is deliberately not production code.
    dual/institutional status, and disease-interaction coefficients.
 4. **The condition lexicon is ~35 surface forms.** Production systems map
    against SNOMED CT / UMLS.
-5. **The rule engine's context window is line-bounded.** Because it segments on
+5. **The rule pipeline's context window is line-bounded.** Because it segments on
    newlines before sentences, a family-history trigger separated from its
    condition by a line wrap is missed — visible in `note_03.txt`, where "Father"
    ends one line and "had coronary artery disease" begins the next, so CAD is

@@ -43,7 +43,7 @@ Reads a clinical note and produces HCC-mapped diagnosis codes two ways, then mea
 - **LLM pipeline** — Claude returns each code with a verbatim evidence span, an assertion status, and a **MEAT** assessment (Monitor / Evaluate / Assess / Treat — the CMS documentation standard that decides whether a diagnosis is codeable at all).
 - **Crosswalk** — ICD-10 → CMS-HCC → RAF weight.
 
-On three synthetic charts, **42% of the RAF the rule engine would submit is not supported by the notes** — negated findings, family history, and problem-list entries with no documented clinical action. That is the payment-integrity and risk-adjustment-accuracy problem in one number.
+On three synthetic charts, **42% of the RAF the rule pipeline would submit is not supported by the notes** — negated findings, family history, and problem-list entries with no documented clinical action. That is the payment-integrity and risk-adjustment-accuracy problem in one number.
 
 ### Run it
 
