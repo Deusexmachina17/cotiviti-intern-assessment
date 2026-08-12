@@ -1,0 +1,10 @@
+{
+  "conditions": [],
+  "documentation_gaps": [
+    "Family history of coronary artery disease (father) and type 2 diabetes (brother) mentioned but not clinically assessed in this patient beyond counseling; no active disease documented",
+    "Major depressive disorder screening recommended for primary care follow-up but not assessed or treated in this ED note; requires evaluation and management documentation to support coding",
+    "Peripheral vascular disease counseling provided based on smoking history, but no evaluation, assessment, or treatment documented; would require diagnostic workup or clinical findings to support a present diagnosis code"
+  ],
+  "_provenance": "live-api",
+  "_model": "claude-haiku-4-5"
+}

@@ -1,0 +1,73 @@
+{
+  "conditions": [
+    {
+      "icd10": "I50.22",
+      "label": "Chronic systolic heart failure",
+      "evidence": "Chronic systolic heart failure -- NYHA class II, stable on current regimen. LVEF 38% on recent echo.",
+      "assertion": "present",
+      "meat_monitor": true,
+      "meat_evaluate": true,
+      "meat_assess": true,
+      "meat_treat": true,
+      "reasoning": "LVEF 38% documented on recent echo, patient monitored for dyspnea and edema, on multiple cardiac medications with plans for repeat echo."
+    },
+    {
+      "icd10": "I48.91",
+      "label": "Atrial fibrillation, unspecified",
+      "evidence": "Atrial fibrillation -- rate controlled today at 78. Continue apixaban 5 mg BID for stroke prophylaxis.",
+      "assertion": "present",
+      "meat_monitor": true,
+      "meat_evaluate": true,
+      "meat_assess": true,
+      "meat_treat": true,
+      "reasoning": "Heart rate documented as irregular with rate control assessed today; patient on anticoagulation therapy with CHA2DS2-VASc reviewed."
+    },
+    {
+      "icd10": "I25.10",
+      "label": "Atherosclerotic heart disease of native coronary artery",
+      "evidence": "Coronary artery disease -- known, no anginal symptoms. Continue aspirin and atorvastatin.",
+      "assertion": "present",
+      "meat_monitor": false,
+      "meat_evaluate": false,
+      "meat_assess": true,
+      "meat_treat": true,
+      "reasoning": "Documented as known coronary artery disease with assessment that no further workup indicated and continued medical management with aspirin and atorvastatin."
+    },
+    {
+      "icd10": "J44.9",
+      "label": "COPD, unspecified",
+      "evidence": "COPD -- patient reports increased albuterol use over the winter. Spirometry ordered. Continue tiotropium daily.",
+      "assertion": "present",
+      "meat_monitor": true,
+      "meat_evaluate": true,
+      "meat_assess": true,
+      "meat_treat": true,
+      "reasoning": "Increased albuterol use monitored, spirometry ordered for evaluation, tiotropium continued as treatment, and inhaler technique counseled."
+    },
+    {
+      "icd10": "F32.9",
+      "label": "Major depressive disorder, unspecified",
+      "evidence": "Major depressive disorder -- patient endorses low mood and anhedonia since spouse's death. Started sertraline 50 mg daily. Will reassess in 4 weeks.",
+      "assertion": "present",
+      "meat_monitor": true,
+      "meat_evaluate": true,
+      "meat_assess": true,
+      "meat_treat": true,
+      "reasoning": "Patient symptoms actively assessed (low mood and anhedonia documented), treatment initiated with sertraline, and follow-up reassessment planned."
+    },
+    {
+      "icd10": "E66.01",
+      "label": "Morbid (severe) obesity",
+      "evidence": "Morbid obesity -- BMI 41. Discussed referral to weight management program.",
+      "assertion": "present",
+      "meat_monitor": false,
+      "meat_evaluate": true,
+      "meat_assess": true,
+      "meat_treat": false,
+      "reasoning": "BMI 41 documented, condition assessed with referral to weight management program discussed, though no active treatment documented in this encounter."
+    }
+  ],
+  "documentation_gaps": [],
+  "_provenance": "live-api",
+  "_model": "claude-haiku-4-5"
+}

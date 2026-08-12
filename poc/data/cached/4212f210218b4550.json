@@ -1,0 +1,65 @@
+{
+  "conditions": [
+    {
+      "icd10": "E11.21",
+      "label": "Type 2 diabetes with diabetic nephropathy",
+      "evidence": "Type 2 diabetes with diabetic nephropathy -- worsening glycemic control. A1c up to 8.1%.",
+      "assertion": "present",
+      "meat_monitor": true,
+      "meat_evaluate": true,
+      "meat_assess": true,
+      "meat_treat": true,
+      "reasoning": "A1c and eGFR monitored and evaluated; glycemic control assessed with medication adjustment (semaglutide initiated); diabetic nephropathy documented with declining renal function."
+    },
+    {
+      "icd10": "N18.4",
+      "label": "Chronic kidney disease, stage 4",
+      "evidence": "Chronic kidney disease stage 4 -- eGFR 24, declining from 28 six months ago. Continue losartan 50 mg daily. Nephrology referral placed today.",
+      "assertion": "present",
+      "meat_monitor": true,
+      "meat_evaluate": true,
+      "meat_assess": true,
+      "meat_treat": true,
+      "reasoning": "eGFR trended and evaluated; CKD stage 4 assessed with nephrology referral; losartan continued as treatment."
+    },
+    {
+      "icd10": "I10",
+      "label": "Essential hypertension",
+      "evidence": "Essential hypertension",
+      "assertion": "present",
+      "meat_monitor": true,
+      "meat_evaluate": false,
+      "meat_assess": false,
+      "meat_treat": true,
+      "reasoning": "Blood pressure monitored (138/82); losartan continued as treatment; no explicit assessment or evaluation documented this visit."
+    },
+    {
+      "icd10": "M06.9",
+      "label": "Rheumatoid arthritis, unspecified",
+      "evidence": "Rheumatoid arthritis -- listed in history, no active complaints raised today and no exam or medication changes made this visit.",
+      "assertion": "present",
+      "meat_monitor": false,
+      "meat_evaluate": false,
+      "meat_assess": false,
+      "meat_treat": false,
+      "reasoning": "Condition listed in past medical history but explicitly stated no active complaints, no exam, and no medication changes this visit; lacks MEAT support."
+    },
+    {
+      "icd10": "E78.5",
+      "label": "Hyperlipidemia, unspecified",
+      "evidence": "Hyperlipidemia",
+      "assertion": "present",
+      "meat_monitor": false,
+      "meat_evaluate": false,
+      "meat_assess": false,
+      "meat_treat": false,
+      "reasoning": "Listed in past medical history only; no monitoring, evaluation, assessment, or treatment documented in this encounter."
+    }
+  ],
+  "documentation_gaps": [
+    "Rheumatoid arthritis: Present but no MEAT support. Clinician would need to document exam findings, medication review, or changes in management to support this code.",
+    "Hyperlipidemia: Present but no MEAT support. Clinician would need to document lipid panel results, assessment of lipid control, or medication adjustment to support this code."
+  ],
+  "_provenance": "live-api",
+  "_model": "claude-haiku-4-5"
+}
