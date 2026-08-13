@@ -1,17 +1,16 @@
 # Video Script — 5-Minute Assessment Walkthrough
 
-**Hard limit: 5:00.** The full script is **745 spoken words** — about **4:58** at a normal 150 words-per-minute pace.
+**Hard limit: 5:00.** This is the **short version — 394 spoken words.**
 
-**Cut the Trend 3 section (slide 5, marked ✂️)** for comfortable margin. It is written to be removed whole:
+The first take ran 9:54 on a 745-word script, which measures a real working pace
+of about **75 words per minute** including pauses and demo clicks. At that same
+comfortable pace, 394 words lands around **5:15**.
 
-| Version | Words | Runtime @150 wpm |
-|---|---|---|
-| Full script, all slides | 745 | 4:58 — tight |
-| **Without slide 5 (recommended)** | **698** | **4:39 ✅** |
+**Do not try to speak faster.** The script is short enough that you don't need to,
+and rushing is the most audible sign of nerves — delivery is what's graded.
 
-**Before recording:** read it aloud once with a timer. Don't talk faster to fit the full version — rushing is the single most audible sign of nerves, and delivery is what's graded.
-
-Every slide is accounted for. Slide 8 is deliberately skipped (marked ⏭️) because the live demo already shows its chart.
+Slides 5, 6, and 8 are skipped. The report covers that material in full; the video
+doesn't need to.
 
 ---
 
@@ -56,145 +55,99 @@ Zoom is the easiest path because it captures your camera *and* the screenshare i
 
 ---
 
-## Part 2 — The script
+## Part 2 — The script (SHORT VERSION)
 
-Cues in `[brackets]` are actions, not words to say. Everything else is spoken.
+Written for a comfortable, unhurried pace. **Do not speed up** — this version is
+short enough that you don't have to.
 
----
-
-### `[0:00–0:18]` — Opening · Slide 1 · **look at the camera, not the screen**
-
-> Hi, I'm Abdul Naafe. I chose clinical natural language technology — the systems that turn a doctor's written notes into data a computer can use.
->
-> I'll cover where the field stands, show you a prototype I built, and finish with three recommendations.
-
-*Delivery: smile, slow down. These two sentences set the tone for everything after.*
+Cues in `[brackets]` are actions, not words.
 
 ---
 
-### `[0:18–0:48]` — The concept · **Slide 2**
+### `[0:00–0:20]` — Slide 1 · **look at the camera**
 
-> About 80% of a medical record is free text — notes, letters, reports — and none of it is queryable.
+> Hi, I'm Abdul Naafe. I chose clinical natural language technology — turning doctors' written notes into data a computer can use.
 >
-> Five layers of technology exist to fix that — from OCR at the front door, digitizing faxes and scans, through to multimodal models that read text and images together.
->
-> The field moved through four eras to get here. Today's problem is different: it isn't that models can't do the work — it's that we can't tell whether they're doing it right.
-
-*Delivery: gesture across the row of boxes on "five layers." Land hard on the last sentence — it's the thesis.*
+> I'll cover where the field stands, show you what I built, and give three recommendations.
 
 ---
 
-### `[0:48–1:10]` — Trend 1 · **Slide 3**
+### `[0:20–0:45]` — Slide 2
 
-> Here's the evidence. A 2026 study called BRIDGE tested 95 language models on 87 tasks built from real clinical data.
->
-> The best model scores about 92 on medical licensing exams. On real clinical work, it got 44.8 percent.
->
-> Exam scores don't predict clinical performance — and the industry still buys on exam scores.
-
-*Delivery: pause a beat after "44.8 percent." Let the chart do the work.*
+> About 80% of a medical record is free text, and none of it is queryable. Five layers of technology exist to fix that — from OCR at the front door, through to models that read text and images together.
 
 ---
 
-### `[1:10–1:35]` — Trend 2 · **Slide 4**
+### `[0:45–1:10]` — Slide 3
 
-> Second finding, and this one's strategic. Nature Medicine put two purpose-built clinical AI products against three general-purpose chatbots, with twelve doctors reviewing blind.
->
-> The general-purpose models won all three. The specialized products did about as well as a Google search summary.
->
-> So the model itself is becoming a commodity. Whatever the durable advantage is here, it isn't the model.
+> Here's the problem. A 2026 study tested 95 language models on real clinical tasks. The best model scores about 92 on medical exams — and 44.8 percent on real clinical work.
+
+*Pause. Let the chart land.*
 
 ---
 
-### `[1:35–1:52]` — Trend 3 · **Slide 5** · ✂️ *cut this section entirely if you're running long*
+### `[1:10–1:35]` — Slide 4
 
-> Third — where does this actually work today? AI that listens to a visit and drafts the doctor's note is proven in real hospital trials. AI that diagnoses on its own is not. The difference is that a doctor reads and signs every note before it counts.
-
----
-
-### `[1:52–2:20]` — Setting up the demo · **Slide 7**
-
-> So I built something with that shape. It's called ChartProof, and it asks one question of every diagnosis: does the note actually prove it?
+> General-purpose chatbots now beat purpose-built clinical AI products. Twelve doctors reviewed them blind, and the general models won.
 >
-> Quick vocabulary. A patient's diagnoses map to HCC categories, which drive a RAF score, which drives payment. And a diagnosis only counts if the note shows the doctor acted on it — monitored, evaluated, assessed, or treated it. Coders call that MEAT.
->
-> My prototype reads a note two ways and compares them.
-
-*Delivery: this is the one place you must be crisp — it's the setup that makes the demo land. Practice this paragraph twice as much as the others.*
+> So the model itself is becoming a commodity.
 
 ---
 
-### `[2:20–3:45]` — **LIVE DEMO** · `[⌘-Tab to the browser]`
+### `[1:35–2:05]` — Slide 7
 
-> `[Note 1 already selected]`
+> So I built ChartProof. It asks one question of every diagnosis: does the note actually prove it?
 >
-> On the left I pick a chart — a diabetes and kidney-disease patient.
+> Diagnoses map to HCC categories, which drive a RAF score, which drives payment. And a diagnosis only counts if the note shows the doctor acted on it. Coders call that MEAT.
+
+---
+
+### `[2:05–3:40]` — **DEMO** · `[⌘-Tab to the browser]`
+
+> Two pipelines read the same note. The first is old-school pattern matching. The second is a language model — I used Claude — which also judges MEAT.
 >
-> Two pipelines ran on it. The first is the old approach — pattern matching, the way this was done in the nineties. The second sends the note to a language model — I used Claude — which reads it and judges MEAT.
+> `[point at the numbers]`
 >
-> `[point at the green badge — it reads "real claude-opus-5 output"]`
+> The rules say this chart supports 0.809. The model says 0.386.
 >
-> `[point at the three metrics]`
+> `[scroll to the table]`
 >
-> The rule pipeline says this chart supports a RAF of 0.809. The model says 0.386. That gap is codes the rules would submit that the note doesn't support.
->
-> `[scroll to the comparison table]`
->
-> Red rows are the disagreements. Type 2 diabetes — the rules caught it, but it's the patient's *mother's*. Rheumatoid arthritis — the patient genuinely has it, but the note records no exam and no medication change this visit. No MEAT, so it isn't codeable this year.
+> The red rows are why. Type 2 diabetes — the rules caught it, but it's the patient's *mother's*. Rheumatoid arthritis — the patient has it, but no exam and no medication change this visit. No MEAT.
 >
 > `[expand one Evidence panel]`
 >
-> Every code is tied to a direct quote, so a reviewer verifies it in seconds.
->
-> `[point to Documentation gaps]`
->
-> It flags the reverse problem too — where better documentation would legitimately raise the score.
+> Every code is tied to a direct quote, so a reviewer can check it.
 >
 > `[switch to note_03.txt]`
 >
-> Now the hard case — an emergency-department note where nearly everything is ruled out or belongs to a relative. The correct answer is zero.
+> Now the hard case. Almost everything here is ruled out or belongs to a relative. The model returns zero. The rules still submit 0.384.
 >
-> The model returns zero. The rule pipeline still submits 0.384 — a heart attack that was ruled out, and the *father's* coronary disease.
->
-> Across three charts, 42 percent of what the rule pipeline submits isn't supported.
+> Across three charts, 42 percent of what the rules submit isn't supported.
 
-*Delivery: move the mouse slowly and deliberately — fast cursor movement is disorienting on video. Pause a full second after each scroll so the viewer's eye catches up.*
+*Move the mouse slowly. Pause after each scroll.*
 
 ---
 
-### `[3:45–3:57]` — Opportunities and threats · `[⌘-Tab to PowerPoint]` · **Slide 6**
+### `[3:40–4:20]` — Slide 9 · `[⌘-Tab to PowerPoint]`
 
-> That sits inside a bigger picture. Cotiviti's opportunity is the data and coding expertise it already owns. The threat is that everyone now has the same AI — so the AI can't be the advantage.
-
-*Delivery: don't read the boxes. Say those two sentences and move on — the slide is there for anyone who pauses the video.*
+> Three recommendations. One — build this: flag unsupported codes before they're submitted.
+>
+> Two — test models on real Cotiviti work, not medical exams. It's the cheapest, and it has to come first.
+>
+> Three — small models on your own infrastructure for patient data, frontier models for open-ended reasoning.
 
 ---
 
-### `[3:57–4:24]` — Recommendations · **Slide 9**
+### `[4:20–4:40]` — Slide 10 · **look back at the camera**
 
-> That leads to three recommendations.
->
-> One — build this. A service that flags unsupported codes before submission and surfaces gaps where notes are too thin. It serves payment accuracy and audit defence at once.
->
-> Two — an evaluation harness that tests models on real Cotiviti work, not medical exams. Cheapest of the three, and it comes first: without it you can't tell whether the first one works.
->
-> Three — a two-tier architecture. Small models on your own infrastructure for high-volume patient data, frontier models for open-ended reasoning. That controls privacy and cost together.
-
----
-
-> ⏭️ **Skip slide 8.** It shows the same 42% chart your live demo just produced — showing it twice wastes 25 seconds. Click straight past it from 7 to 9.
-
----
-
-### `[4:24–4:38]` — Close · **Slide 10** · **look back at the camera**
-
-> The through-line: models are no longer the differentiator, and benchmarks don't predict real performance.
->
-> Both favor a company that already has the data and the coding expertise. Cotiviti's advantage is grounding and evaluating models — not building them.
+> The models are no longer the differentiator, and the benchmarks don't predict real performance. Both of those favor a company that already has the data and the expertise.
 >
 > Thank you.
 
-*Delivery: stop talking. Hold still and smile for two full seconds before stopping the recording. Don't trail off with "yeah, so… that's it."*
+*Hold still and smile for two seconds before stopping the recording.*
+
+> ⏭️ **Skipped in this version:** slides 5, 6, and 8. Slide 8 duplicates the demo;
+> 5 and 6 are supporting context the report already covers in full.
 
 ---
 

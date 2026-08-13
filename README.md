@@ -12,8 +12,9 @@
 | 1 | Written report (2 pages + APA references) | [`Report.docx`](Report.docx) |
 | 2 | Hackathon proof of concept | [`poc/`](poc/) — see [`poc/README.md`](poc/README.md) |
 | 3 | Slide presentation (10 slides) | [`Presentation.pptx`](Presentation.pptx) |
-| 4 | Video walkthrough (≤ 5 min) | `Video.mp4` |
-| 5 | Resume | `Resume.pdf` |
+| 4 | Video walkthrough | [`Video.mp4`](Video.mp4) |
+| 5 | Resume | [`Resume.pdf`](Resume.pdf) |
+| — | NVIDIA certificate (supporting) | [`NVIDIA-Certificate.pdf`](NVIDIA-Certificate.pdf) — *Building LLM Applications With Prompt Engineering* |
 
 Supplementary (not required, included for depth): [`supplementary/clinical-nlp-deep-research.pdf`](supplementary/clinical-nlp-deep-research.pdf) — a 21-page literature review with 47 sources that the 2-page report is distilled from.
 
